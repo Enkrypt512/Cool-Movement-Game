@@ -79,14 +79,13 @@ func Body_Detected(Node_Hit):
 	if !Can_Damage:
 		return
 	var Hit_Target: Node = Node_Hit
-	while Hit_Target and not Hit_Target.is_in_group("Player") and Hit_Target.name != "Player":
+	while Hit_Target && !Hit_Target.is_in_group("Player") && Hit_Target.name != "Player":
 		Hit_Target = Hit_Target.get_parent()
 	if Hit_Target:
-		if Hit_Target.has_method("Take_Damage"):
-			Hit_Target.Take_Damage(Damage,Vector3(-1,0,0))
-			GameManager.Times_Hit += 1
-			GameManager.Current_Combo = 0
-			Start_Cooldown()
+		Hit_Target.Take_Damage(Damage, -global_transform.basis.z * 5.0)
+	GameManager.Times_Hit += 1
+	GameManager.Current_Combo = 0
+	Start_Cooldown()
 
 func Start_Cooldown() -> void:
 	Can_Damage = false
