@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dh6xbpj7kf837"]
+
+[ext_resource type="PackedScene" uid="uid://uk0xedlukkpu" path="res://Assets/Models/Car.glb" id="1_5orbf"]
+[ext_resource type="Script" uid="uid://b6csg1bgxvoyu" path="res://Scripts/Gameplay/Entities/Car.gd" id="1_8tfcp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bhim7"]
+size = Vector3(0.7910309, 0.4281034, 1.4108753)
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_bhim7"]
+size = Vector3(1.5243589, 1.577749, 2.6461594)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rp1"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Car" type="VehicleBody3D" unique_id=1339976966]
+mass = 2000.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.3, 0)
+angular_damp = 2.0
+script = ExtResource("1_8tfcp")
+Maximum_Steering = 0.25
+Steering_Speed = 0.25
+
+[node name="Collision Shape" type="CollisionShape3D" parent="." unique_id=1462795738]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.048789978, 2.1, -0.0660944)
+shape = SubResource("BoxShape3D_bhim7")
+
+[node name="Model" parent="." unique_id=1020843684 instance=ExtResource("1_5orbf")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="Occluder" type="OccluderInstance3D" parent="Model" unique_id=1818986941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6666667, 0)
+occluder = SubResource("BoxOccluder3D_bhim7")
+
+[node name="Rear Left Wheel" type="VehicleWheel3D" parent="." unique_id=751154031]
+transform = Transform3D(1.55, 0, 0, 0, 1.55, 0, 0, 0, 1.55, -1.8216285, 0.951776, 2.0457752)
+use_as_traction = true
+wheel_rest_length = 0.3
+wheel_friction_slip = 3.0
+suspension_stiffness = 15.0
+suspension_max_force = 15000.0
+damping_compression = 1.5
+damping_relaxation = 1.5
+
+[node name="Front Left Wheel" type="VehicleWheel3D" parent="." unique_id=59640120]
+transform = Transform3D(1.55, 0, 0, 0, 1.55, 0, 0, 0, 1.55, -1.8216285, 0.951776, -1.9542248)
+use_as_steering = true
+wheel_rest_length = 0.3
+wheel_friction_slip = 3.0
+suspension_stiffness = 15.0
+suspension_max_force = 15000.0
+damping_compression = 1.5
+damping_relaxation = 1.5
+
+[node name="Rear Right Wheel" type="VehicleWheel3D" parent="." unique_id=2098499394]
+transform = Transform3D(1.55, 0, 0, 0, 1.55, 0, 0, 0, 1.55, 1.8248631, 0.951776, 2.0457752)
+use_as_traction = true
+wheel_rest_length = 0.3
+wheel_friction_slip = 3.0
+suspension_stiffness = 15.0
+suspension_max_force = 15000.0
+damping_compression = 1.5
+damping_relaxation = 1.5
+
+[node name="Front Right Wheel" type="VehicleWheel3D" parent="." unique_id=669555828]
+transform = Transform3D(1.55, 0, 0, 0, 1.55, 0, 0, 0, 1.55, 1.8248631, 0.951776, -1.9542248)
+use_as_steering = true
+wheel_rest_length = 0.3
+wheel_friction_slip = 3.0
+suspension_stiffness = 15.0
+suspension_max_force = 15000.0
+damping_compression = 1.5
+damping_relaxation = 1.5
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1784452926]
+replication_config = SubResource("SceneReplicationConfig_rp1")
+
+[node name="Body Detection" type="Area3D" parent="." unique_id=1584452925]
+
+[node name="Collision Shape" type="CollisionShape3D" parent="Body Detection" unique_id=1813198659]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.048789978, 2.8700109, -0.0660944)
+shape = SubResource("BoxShape3D_bhim7")

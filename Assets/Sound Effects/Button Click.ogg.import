@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dpq67fwj7qac"
+path="res://.godot/imported/Button Click.ogg-5625d43aff5c7b93d46df579285710b4.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Sound Effects/Button Click.ogg"
+dest_files=["res://.godot/imported/Button Click.ogg-5625d43aff5c7b93d46df579285710b4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

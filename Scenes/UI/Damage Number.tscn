@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dxmxp2wo46vr5"]
+
+[ext_resource type="Script" uid="uid://bt5c1c88rxk82" path="res://Scripts/UI/Damage Number.gd" id="1_dmg"]
+
+[node name="Damage Number" type="Node3D" unique_id=1256118207]
+script = ExtResource("1_dmg")
+
+[node name="Number Label" type="Label3D" parent="." unique_id=1988098218]
+pixel_size = 0.006
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0.1, 1)
+text = "0"
+font_size = 90
+outline_size = 10

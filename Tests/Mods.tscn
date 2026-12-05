@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bvb660keala4w"]
+
+[ext_resource type="Script" path="res://Tests/Mods.gd" id="1_mods"]
+
+[node name="Mods" type="Node"]
+script = ExtResource("1_mods")

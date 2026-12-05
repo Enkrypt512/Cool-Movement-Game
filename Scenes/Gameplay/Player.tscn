@@ -1,0 +1,848 @@
+[gd_scene format=3 uid="uid://wchx5lfbm4rn"]
+
+[ext_resource type="Shader" uid="uid://bo4q7q1mne6ie" path="res://Scripts/Shaders/Minimap Mask.gdshader" id="1_mm01"]
+[ext_resource type="Script" uid="uid://dyiohlxiowoiv" path="res://Scripts/Gameplay/Player.gd" id="1_rpqav"]
+[ext_resource type="PackedScene" uid="uid://dahxqtg31mcan" path="res://Assets/Models/Sniper.glb" id="2_5ixxa"]
+[ext_resource type="Script" uid="uid://dvulu3lti1em3" path="res://Scripts/Gameplay/Weapons/Recoil.gd" id="2_megsn"]
+[ext_resource type="Script" uid="uid://cjfh8bstuf6hb" path="res://Scripts/Gameplay/Weapons/Guns.gd" id="2_nn08x"]
+[ext_resource type="PackedScene" uid="uid://jl3gqwfhx8hn" path="res://Assets/Models/Minigun.glb" id="4_52ee3"]
+[ext_resource type="PackedScene" uid="uid://doe4sqdgom4lh" path="res://Assets/Models/Blaster.glb" id="5_bhhdu"]
+[ext_resource type="PackedScene" uid="uid://btj3wsa1ubjlq" path="res://Assets/Models/Glock.glb" id="5_ksbbd"]
+[ext_resource type="Script" path="res://Scripts/UI/Heads Up Display.gd" id="7_52ee3"]
+[ext_resource type="Texture2D" uid="uid://kprms3v75t44" path="res://Assets/Textures/Crosshair.png" id="8_bhhdu"]
+[ext_resource type="PackedScene" uid="uid://be0kyskejgwu4" path="res://Assets/Models/Bow.gltf" id="8_bow1"]
+[ext_resource type="PackedScene" uid="uid://c7i5m0yrmtxsu" path="res://Scenes/Gameplay/Weapons/Knife.tscn" id="8_glx4g"]
+[ext_resource type="PackedScene" uid="uid://bqk3n8yv2xw1p" path="res://Scenes/Gameplay/Weapons/Portal Gun.tscn" id="8_pgun"]
+[ext_resource type="PackedScene" uid="uid://bqe7pi6jcjj5f" path="res://Scenes/Gameplay/Effects/Speed Lines.tscn" id="10_yoq75"]
+[ext_resource type="PackedScene" uid="uid://b23jj064p6p7r" path="res://Scenes/Gameplay/Weapons/Aim Down Sights.tscn" id="11_ksbbd"]
+[ext_resource type="Texture2D" uid="uid://b6pjw3dsprrvi" path="res://Assets/Textures/Grenade.png" id="11_miouo"]
+[ext_resource type="Script" uid="uid://bps0opifg5wq8" path="res://Scripts/Gameplay/Weapons/Body Weapons.gd" id="12_body"]
+[ext_resource type="AudioStream" uid="uid://cmr2k1alyuubc" path="res://Assets/Sound Effects/Walking/1.ogg" id="16_5v66d"]
+[ext_resource type="AudioStream" uid="uid://si4tks2ty57a" path="res://Assets/Sound Effects/Walking/2.ogg" id="17_x63xi"]
+[ext_resource type="AudioStream" uid="uid://n3k7maxjgc7m" path="res://Assets/Sound Effects/Walking/3.ogg" id="18_i2e8t"]
+[ext_resource type="AudioStream" uid="uid://hki8bckxdfvi" path="res://Assets/Sound Effects/Change Gun.ogg" id="19_m0x7a"]
+[ext_resource type="AudioStream" uid="uid://orqphcoiwlu2" path="res://Assets/Sound Effects/Walking/4.ogg" id="19_qidb7"]
+[ext_resource type="AudioStream" uid="uid://b0e5u76uxujh4" path="res://Assets/Sound Effects/Stab.wav" id="20_5v66d"]
+[ext_resource type="AudioStream" uid="uid://neruci025lgq" path="res://Assets/Sound Effects/Slam.mp3" id="20_m0x7a"]
+[ext_resource type="AudioStream" uid="uid://lissptlvecdf" path="res://Assets/Sound Effects/Change To Knife.ogg" id="21_x63xi"]
+[ext_resource type="Texture2D" uid="uid://cdlum4unwfdpw" path="res://Assets/Textures/Player Face.png" id="26_8flut"]
+
+[sub_resource type="Animation" id="Animation_ksbbd"]
+resource_name = "Blaster Recoil"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blaster:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0.14032531, -0.20808518, -0.6925007), Vector3(0.14, -0.208, -0.3), Vector3(0.14032531, -0.20808518, -0.6925007)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Blaster:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.5235988, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bow01"]
+resource_name = "Bow Recoil"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bow:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.3),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0.14, -0.16, -0.65), Vector3(0.14, -0.16, -0.5), Vector3(0.14, -0.16, -0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bow:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.3),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.17453292, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yoq75"]
+resource_name = "Glock Recoil"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Glock:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0.14962071, -0.055550218, -0.40853763), Vector3(0.15, -0.056, -0.309), Vector3(0.14962071, -0.055550218, -0.40853763)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Glock:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.17453292, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_o3h8g"]
+resource_name = "Knife Recoil"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Knife:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3333333, 0.5),
+"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0), Vector3(1.131334e-08, -1.5707964, 0.26179942), Vector3(1.13133405e-08, -1.5707964, 0.26179942), Vector3(0, -1.5707964, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Knife:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3333333, 0.5),
+"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"update": 0,
+"values": [Vector3(0, -0.15860629, -0.9004979), Vector3(0, 0.20528054, -0.22403014), Vector3(0, -0.28241372, -1.4388049), Vector3(0, -0.15860629, -0.9004979)]
+}
+
+[sub_resource type="Animation" id="Animation_miouo"]
+resource_name = "Minigun"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Minigun:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0.12247503, -0.27970588, -0.7731428), Vector3(0.122, -0.28, -0.573), Vector3(0.12247503, -0.27970588, -0.7731428)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Minigun:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.17453292, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bhhdu"]
+resource_name = "Precision Recoil"
+length = 0.2
+step = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Precision:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0.055, -0.108, -1), Vector3(0.055000007, -0.08148819, -0.43945825), Vector3(0.055, -0.108, -1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Precision:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0.031415947, 0, 0), Vector3(0.34906584, 0, 0), Vector3(0.031415947, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_megsn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Precision:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.055000007, -0.0670473, -0.90075874)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Precision:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.07868914, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Glock:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.14962071, -0.055550218, -0.40853763)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Glock:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Blaster:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.14032531, -0.20808518, -0.6925007)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Blaster:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Minigun:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.12247503, -0.27970588, -0.7731428)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Minigun:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Knife:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Knife:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.15860629, -0.9004979)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yoq75"]
+_data = {
+&"Blaster Recoil": SubResource("Animation_ksbbd"),
+&"Bow Recoil": SubResource("Animation_bow01"),
+&"Glock Recoil": SubResource("Animation_yoq75"),
+&"Knife Recoil": SubResource("Animation_o3h8g"),
+&"Minigun Recoil": SubResource("Animation_miouo"),
+&"Precision Recoil": SubResource("Animation_bhhdu"),
+&"RESET": SubResource("Animation_megsn")
+}
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pn0ev"]
+height = 3.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kln2b"]
+radius = 0.6
+height = 1.9082031
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lmyy4"]
+height = 3.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_i1i1d"]
+height = 1.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mm01"]
+shader = ExtResource("1_mm01")
+shader_parameter/Radius = 0.5
+shader_parameter/Border_Width = 0.015
+shader_parameter/Border_Color = Color(1, 1, 1, 1)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_bhhdu"]
+properties/0/path = NodePath(".:Health")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:position")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("Neck:position")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath("Neck:rotation")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath("Neck/Head:position")
+properties/5/spawn = true
+properties/5/replication_mode = 1
+properties/6/path = NodePath("Neck/Head:rotation")
+properties/6/spawn = true
+properties/6/replication_mode = 1
+properties/7/path = NodePath("Neck/Head/Eyes:position")
+properties/7/spawn = true
+properties/7/replication_mode = 1
+properties/8/path = NodePath("Neck/Head/Eyes:rotation")
+properties/8/spawn = true
+properties/8/replication_mode = 1
+properties/9/path = NodePath("Neck/Head/Eyes/Recoil/Camera:position")
+properties/9/spawn = true
+properties/9/replication_mode = 1
+properties/10/path = NodePath("Neck/Head/Eyes/Recoil/Camera:rotation")
+properties/10/spawn = true
+properties/10/replication_mode = 1
+properties/11/path = NodePath("Standing Collision Shape:disabled")
+properties/11/spawn = true
+properties/11/replication_mode = 1
+properties/12/path = NodePath("Crouching Collision Shape:disabled")
+properties/12/spawn = true
+properties/12/replication_mode = 1
+properties/13/path = NodePath("Standing Shape:visible")
+properties/13/spawn = true
+properties/13/replication_mode = 1
+properties/14/path = NodePath("Crouching Shape:visible")
+properties/14/spawn = true
+properties/14/replication_mode = 1
+properties/15/path = NodePath("Neck/Head/Eyes/Recoil:position")
+properties/15/spawn = true
+properties/15/replication_mode = 1
+properties/16/path = NodePath("Neck/Head/Eyes/Recoil:rotation")
+properties/16/spawn = true
+properties/16/replication_mode = 1
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_miouo"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_m0x7a"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1454171372 groups=["Player"]]
+collision_mask = 3
+script = ExtResource("1_rpqav")
+
+[node name="Neck" type="Node3D" parent="." unique_id=698647956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Head" type="Node3D" parent="Neck" unique_id=2062771864]
+
+[node name="Eyes" type="Node3D" parent="Neck/Head" unique_id=1149240800]
+
+[node name="Recoil" type="Node3D" parent="Neck/Head/Eyes" unique_id=1144209623]
+script = ExtResource("2_megsn")
+
+[node name="Camera" type="Camera3D" parent="Neck/Head/Eyes/Recoil" unique_id=1778389079]
+cull_mask = 3
+current = true
+
+[node name="Weapons" type="Node3D" parent="Neck/Head/Eyes/Recoil/Camera" unique_id=2008800675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.70443773, -0.15963483, 0)
+script = ExtResource("2_nn08x")
+Gun_Cooldowns = {
+"Blaster": 10.0,
+"Bow": 1.0,
+"Glock": 0.25,
+"Knife": 0.4,
+"Minigun": 0.05,
+"Precision": 0.3
+}
+Gun_Recoils = {
+"Blaster": Vector3(80, 0.1, 3),
+"Bow": Vector3(6, 0.5, 0.5),
+"Glock": Vector3(3.5, 3, 1),
+"Minigun": Vector3(5, 6, 2),
+"Precision": Vector3(12, 1, 0.5)
+}
+
+[node name="Precision" parent="Neck/Head/Eyes/Recoil/Camera/Weapons" unique_id=991091972 instance=ExtResource("2_5ixxa")]
+transform = Transform3D(1, 0, 0, 0, 0.9969055, -0.078607954, 0, 0.078607954, 0.9969055, 0.055000007, -0.0670473, -0.90075874)
+
+[node name="Glock" parent="Neck/Head/Eyes/Recoil/Camera/Weapons" unique_id=144215002 instance=ExtResource("5_ksbbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14962071, -0.055550218, -0.40853763)
+visible = false
+
+[node name="Minigun" parent="Neck/Head/Eyes/Recoil/Camera/Weapons" unique_id=562311047 instance=ExtResource("4_52ee3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12247503, -0.27970588, -0.7731428)
+visible = false
+
+[node name="Blaster" parent="Neck/Head/Eyes/Recoil/Camera/Weapons" unique_id=305994673 instance=ExtResource("5_bhhdu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14032531, -0.20808518, -0.6925007)
+visible = false
+
+[node name="Bow" parent="Neck/Head/Eyes/Recoil/Camera/Weapons" unique_id=191091991 instance=ExtResource("8_bow1")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.14, -0.16, -0.65)
+visible = false
+
+[node name="Portal Gun" parent="Neck/Head/Eyes/Recoil/Camera/Weapons" unique_id=191091992 instance=ExtResource("8_pgun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.208, -0.693)
+visible = false
+
+[node name="Knife" parent="Neck/Head/Eyes/Recoil/Camera/Weapons" unique_id=811385776 instance=ExtResource("8_glx4g")]
+transform = Transform3D(-4.3711385e-08, 0, -1, 0, 0.9999999, 0, 0.9999999, 0, -4.371139e-08, 0, -0.15860629, -0.9004979)
+visible = false
+
+[node name="Held Grenade" type="Node3D" parent="Neck/Head/Eyes/Recoil/Camera/Weapons" unique_id=216279746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08267856, -0.369169, -0.54095376)
+
+[node name="Gun Animations" type="AnimationPlayer" parent="Neck/Head/Eyes/Recoil/Camera/Weapons" unique_id=179384305]
+libraries/ = SubResource("AnimationLibrary_yoq75")
+
+[node name="Grappling" type="Node3D" parent="Neck/Head/Eyes/Recoil/Camera" unique_id=138574741]
+
+[node name="Grapple Ray" type="RayCast3D" parent="Neck/Head/Eyes/Recoil/Camera/Grappling" unique_id=1950061311]
+target_position = Vector3(0, 0, -100)
+
+[node name="Body Weapons" type="Node3D" parent="." unique_id=700000101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.70443773, 0.8403652, 0)
+script = ExtResource("12_body")
+
+[node name="Precision" parent="Body Weapons" unique_id=700000102 instance=ExtResource("2_5ixxa")]
+transform = Transform3D(1, 0, 0, 0, 0.9969055, -0.078607954, 0, 0.078607954, 0.9969055, 0.055000007, -0.0670473, -0.90075874)
+
+[node name="Glock" parent="Body Weapons" unique_id=700000103 instance=ExtResource("5_ksbbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14962071, -0.055550218, -0.40853763)
+visible = false
+
+[node name="Minigun" parent="Body Weapons" unique_id=700000104 instance=ExtResource("4_52ee3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12247503, -0.27970588, -0.7731428)
+visible = false
+
+[node name="Blaster" parent="Body Weapons" unique_id=700000105 instance=ExtResource("5_bhhdu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14032531, -0.20808518, -0.6925007)
+visible = false
+
+[node name="Bow" parent="Body Weapons" unique_id=700000107 instance=ExtResource("8_bow1")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.14, -0.16, -0.65)
+visible = false
+
+[node name="Knife" parent="Body Weapons" unique_id=700000106 instance=ExtResource("8_glx4g")]
+transform = Transform3D(-4.3711385e-08, 0, -1, 0, 0.9999999, 0, 0.9999999, 0, -4.371139e-08, 0, -0.15860629, -0.9004979)
+visible = false
+
+[node name="Standing Collision Shape" type="CollisionShape3D" parent="." unique_id=1787137314]
+shape = SubResource("CapsuleShape3D_pn0ev")
+
+[node name="Crouching Collision Shape" type="CollisionShape3D" parent="." unique_id=124760477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42807484, 0)
+shape = SubResource("CapsuleShape3D_kln2b")
+disabled = true
+
+[node name="Crouch Detect" type="RayCast3D" parent="." unique_id=169560052]
+target_position = Vector3(0, 3, 0)
+
+[node name="Standing Shape" type="MeshInstance3D" parent="." unique_id=230382903]
+mesh = SubResource("CapsuleMesh_lmyy4")
+
+[node name="Crouching Shape" type="MeshInstance3D" parent="." unique_id=1529444673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_i1i1d")
+
+[node name="Standing Shadow" type="MeshInstance3D" parent="." unique_id=2000000010]
+cast_shadow = 3
+mesh = SubResource("CapsuleMesh_lmyy4")
+
+[node name="Crouching Shadow" type="MeshInstance3D" parent="." unique_id=2000000011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+visible = false
+cast_shadow = 3
+mesh = SubResource("CapsuleMesh_i1i1d")
+
+[node name="Heads Up Display" type="Control" parent="." unique_id=769087656]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_52ee3")
+Stamina_Bar_Color = Color(1, 0.7, 0, 1)
+
+[node name="Crosshair" type="Sprite2D" parent="Heads Up Display" unique_id=1921288461]
+texture_filter = 3
+position = Vector2(577, 320)
+scale = Vector2(2, 2)
+texture = ExtResource("8_bhhdu")
+
+[node name="Health Bar" type="ProgressBar" parent="Heads Up Display" unique_id=1534856107]
+layout_mode = 0
+offset_top = 28.0
+offset_right = 252.0
+offset_bottom = 55.0
+
+[node name="Health Bar Label" type="Label" parent="Heads Up Display" unique_id=1022773815]
+texture_filter = 3
+layout_mode = 0
+offset_right = 248.0
+offset_bottom = 23.766666
+theme_override_font_sizes/font_size = 30
+text = "Health:"
+
+[node name="Stamina Bar Label" type="Label" parent="Heads Up Display" unique_id=1022773816]
+texture_filter = 3
+layout_mode = 0
+offset_top = 59.0
+offset_right = 248.0
+offset_bottom = 82.766666
+theme_override_font_sizes/font_size = 30
+text = "Stamina:"
+
+[node name="Stamina Bar" type="ProgressBar" parent="Heads Up Display" unique_id=1534856108]
+layout_mode = 0
+offset_top = 87.0
+offset_right = 252.0
+offset_bottom = 114.0
+
+[node name="Grenade" type="Sprite2D" parent="Heads Up Display" unique_id=1473283935]
+position = Vector2(1112, 368.00003)
+scale = Vector2(3.471153, 2.4722214)
+texture = ExtResource("11_miouo")
+
+[node name="Grenades Left" type="Label" parent="Heads Up Display" unique_id=1248486106]
+layout_mode = 0
+offset_left = 1128.0
+offset_top = 360.0
+offset_right = 1152.0
+offset_bottom = 390.11765
+theme_override_font_sizes/font_size = 32
+text = "15"
+
+[node name="Speedometer" type="Label" parent="Heads Up Display" unique_id=581954394]
+layout_mode = 0
+offset_top = 623.0
+offset_right = 128.0
+offset_bottom = 649.0
+theme_override_font_sizes/font_size = 32
+
+[node name="Flash Overlay" type="CanvasLayer" parent="Heads Up Display" unique_id=125145005]
+
+[node name="Flashbang" type="ColorRect" parent="Heads Up Display/Flash Overlay" unique_id=263174559]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Damage Flash" type="ColorRect" parent="Heads Up Display/Flash Overlay" unique_id=1049921040]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8, 0, 0, 1)
+
+[node name="Heal Flash" type="ColorRect" parent="Heads Up Display/Flash Overlay" unique_id=1009227289]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.8, 0, 1)
+
+[node name="Kill Counter" type="Label" parent="Heads Up Display" unique_id=910997415]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 104.0
+offset_right = 215.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Deaths" type="Label" parent="Heads Up Display" unique_id=910997416]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 140.0
+offset_right = 215.0
+offset_bottom = 176.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Kill Feed" type="Label" parent="Heads Up Display" unique_id=1415290741]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 476.0
+offset_top = 2.0
+offset_right = 766.0
+offset_bottom = 142.0
+grow_horizontal = 0
+horizontal_alignment = 2
+
+[node name="Minimap" type="SubViewportContainer" parent="Heads Up Display" unique_id=999999931]
+material = SubResource("ShaderMaterial_mm01")
+layout_mode = 0
+offset_left = 855.0
+offset_top = 30.0
+offset_right = 1111.0
+offset_bottom = 286.0
+mouse_filter = 2
+
+[node name="Minimap Viewport" type="SubViewport" parent="Heads Up Display/Minimap" unique_id=999999932]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="Minimap Camera" type="Camera3D" parent="Heads Up Display/Minimap/Minimap Viewport" unique_id=999999933]
+cull_mask = 13
+projection = 1
+current = true
+size = 25.0
+
+[node name="Minimap North" type="Label" parent="Heads Up Display" unique_id=999999941]
+layout_mode = 0
+offset_left = 965.0
+offset_right = 1001.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "N"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Minimap South" type="Label" parent="Heads Up Display" unique_id=999999942]
+layout_mode = 0
+offset_left = 965.0
+offset_top = 288.0
+offset_right = 1001.0
+offset_bottom = 316.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Minimap East" type="Label" parent="Heads Up Display" unique_id=999999943]
+layout_mode = 0
+offset_left = 1109.0
+offset_top = 145.0
+offset_right = 1145.0
+offset_bottom = 173.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Minimap West" type="Label" parent="Heads Up Display" unique_id=999999944]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 144.0
+offset_right = 857.0
+offset_bottom = 172.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "W"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Minimap Coordinates" type="Label" parent="Heads Up Display" unique_id=999999945]
+layout_mode = 0
+offset_left = 827.0
+offset_top = 328.0
+offset_right = 1139.0
+offset_bottom = 356.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Scoreboard" type="PanelContainer" parent="Heads Up Display" unique_id=258308123]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = 330.0
+offset_right = 103.0
+offset_bottom = 548.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Heads Up Display/Scoreboard" unique_id=2049638372]
+layout_mode = 2
+
+[node name="Scoreboard Title" type="Label" parent="Heads Up Display/Scoreboard/VBox" unique_id=999999922]
+layout_mode = 2
+text = "--- SCOREBOARD ---"
+horizontal_alignment = 1
+
+[node name="Speed Lines" parent="." unique_id=711406124 instance=ExtResource("10_yoq75")]
+layer = -1
+visible = false
+
+[node name="Aim Down Sights" parent="." unique_id=1922972168 instance=ExtResource("11_ksbbd")]
+visible = false
+
+[node name="Third Person Camera" type="Camera3D" parent="." unique_id=-1294967295]
+cull_mask = 15
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="." unique_id=698011732]
+replication_config = SubResource("SceneReplicationConfig_bhhdu")
+visibility_update_mode = 1
+
+[node name="Rope Mesh" type="MeshInstance3D" parent="." unique_id=873274516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3558221, 0.5582113, -0.51929426)
+mesh = SubResource("ImmediateMesh_miouo")
+
+[node name="Sound Effects" type="Node3D" parent="." unique_id=1200809219]
+
+[node name="Walking" type="Node3D" parent="Sound Effects" unique_id=1680743391]
+
+[node name="1" type="AudioStreamPlayer3D" parent="Sound Effects/Walking" unique_id=994285906]
+stream = ExtResource("16_5v66d")
+
+[node name="2" type="AudioStreamPlayer3D" parent="Sound Effects/Walking" unique_id=2010413198]
+stream = ExtResource("17_x63xi")
+
+[node name="3" type="AudioStreamPlayer3D" parent="Sound Effects/Walking" unique_id=724845942]
+stream = ExtResource("18_i2e8t")
+
+[node name="4" type="AudioStreamPlayer3D" parent="Sound Effects/Walking" unique_id=676313286]
+stream = ExtResource("19_qidb7")
+
+[node name="Shoot" type="AudioStreamPlayer3D" parent="Sound Effects" unique_id=1775119201]
+stream = SubResource("AudioStreamPolyphonic_m0x7a")
+
+[node name="Change Gun" type="AudioStreamPlayer3D" parent="Sound Effects" unique_id=1753457675]
+stream = ExtResource("19_m0x7a")
+
+[node name="Slam" type="AudioStreamPlayer3D" parent="Sound Effects" unique_id=899007623]
+stream = ExtResource("20_m0x7a")
+
+[node name="Stab" type="AudioStreamPlayer3D" parent="Sound Effects" unique_id=1685134318]
+stream = ExtResource("20_5v66d")
+
+[node name="Change To Knife" type="AudioStreamPlayer3D" parent="Sound Effects" unique_id=315407188]
+stream = ExtResource("21_x63xi")
+
+[node name="Interaction Ray" type="RayCast3D" parent="." unique_id=1437697624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70095086, -0.44518614)
+target_position = Vector3(0, 0, -3)
+
+[node name="Body Ray" type="RayCast3D" parent="." unique_id=1685838945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89237094, 0)
+target_position = Vector3(0, 0, -1.2)
+
+[node name="Head Ray" type="RayCast3D" parent="." unique_id=2126298838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+target_position = Vector3(0, 0, -1.2)
+
+[node name="Name Tag" type="Label3D" parent="." unique_id=1346980631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+billboard = 1
+text = "Player"
+font_size = 60
+outline_size = 10
+
+[node name="Face" type="Sprite3D" parent="." unique_id=842281394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94572985, -0.5)
+pixel_size = 0.02
+texture_filter = 0
+texture = ExtResource("26_8flut")

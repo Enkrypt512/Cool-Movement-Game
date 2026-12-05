@@ -4,12 +4,15 @@
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 0.8.9   | Supported          |
-| < 0.8.9 | Unsupported        |
+| 0.9   | Supported            |
+| < 0.9 | Unsupported          |
 
 ## Reporting a Vulnerability
 
-We take the security of **Cool Movement Game** seriously. If you discover a security vulnerability, flaw, or arbitrary code execution risk, please **do not** open a public GitHub issue.
+We take the security of **Cool Movement Game** seriously.
+
+> [!WARNING]
+> Do not open a public GitHub issue for a security vulnerability, flaw, or arbitrary code execution risk. Report it privately so it can be fixed before it is disclosed.
 
 ### How to Report
 
@@ -24,4 +27,3 @@ We take the security of **Cool Movement Game** seriously. If you discover a secu
 - **Acknowledgment:** (should be) Within 48 hours of receipt.
 - **Status Update:** (should be) Within 7 days with a plan for remediation.
 - **Fix & Public Disclosure:** A patch should be developed and released in the next patch version before public disclosure.
-

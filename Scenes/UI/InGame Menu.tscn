@@ -1,0 +1,652 @@
+[gd_scene format=3 uid="uid://2rdumnoekfy3"]
+
+[ext_resource type="Script" uid="uid://cj2mkbriqyqrj" path="res://Scripts/UI/InGame Menu.gd" id="5_pbw6q"]
+[ext_resource type="Script" uid="uid://dovhfgugfytsj" path="res://Scripts/UI/InGame Settings.gd" id="6_ingset"]
+[ext_resource type="Script" uid="uid://kthf0m1m6hku" path="res://Scripts/UI/InGame Binds.gd" id="7_ingbinds"]
+[ext_resource type="Script" uid="uid://b3mwat2kqp4w0" path="res://Scripts/Mod API/Mod UI.gd" id="8_modui"]
+
+[node name="InGame Menu" type="Control" unique_id=1098213457]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_pbw6q")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1122036738]
+layout_mode = 0
+offset_left = -1.0
+offset_right = 1383.0
+offset_bottom = 650.0
+color = Color(0.0871127, 0.08711269, 0.08711269, 1)
+
+[node name="Settings" type="Control" parent="." unique_id=2128066149]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_ingset")
+
+[node name="Binds" type="Control" parent="Settings" unique_id=1344302065]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_ingbinds")
+
+[node name="Binds Scroll" type="ScrollContainer" parent="Settings/Binds" unique_id=1000000003]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 1137.0
+offset_bottom = 581.0
+horizontal_scroll_mode = 0
+
+[node name="Binds List" type="VBoxContainer" parent="Settings/Binds/Binds Scroll" unique_id=1000000004]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Reset" type="Button" parent="Settings/Binds" unique_id=650866230]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 597.0
+offset_right = 360.0
+offset_bottom = 640.0
+tooltip_text = "Reset Your Bindings"
+focus_mode = 0
+text = "Reset"
+
+[node name="Information Panel" type="PanelContainer" parent="Settings/Binds" unique_id=707968268]
+visible = false
+layout_mode = 0
+offset_left = 390.0
+offset_top = 612.0
+offset_right = 640.0
+offset_bottom = 636.0
+
+[node name="Information Text" type="Label" parent="Settings/Binds/Information Panel" unique_id=700790871]
+layout_mode = 2
+tooltip_text = "Enter a key......"
+mouse_filter = 0
+text = "Enter a key......"
+
+[node name="Back" type="Button" parent="Settings/Binds" unique_id=784362349]
+layout_mode = 0
+offset_top = 596.0
+offset_right = 176.0
+offset_bottom = 644.0
+tooltip_text = "Takes You Back To The Settings Menu"
+text = "Back"
+
+[node name="Main" type="Control" parent="Settings"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Settings/Main"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 12.0
+offset_right = 240.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 48
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Settings/Main"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 320.0
+offset_top = 80.0
+offset_right = -320.0
+offset_bottom = -84.0
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Settings/Main/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Fullscreen Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Fullscreen" type="Label" parent="Settings/Main/Scroll/Rows/Fullscreen Check Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Toggle Fullscreen Mode"
+mouse_filter = 0
+text = "Fullscreen:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Fullscreen Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Fullscreen Check Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+tooltip_text = "Toggles Fullscreen Mode"
+
+[node name="Frames Per Second Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Frames Per Second" type="Label" parent="Settings/Main/Scroll/Rows/Frames Per Second Check Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Toggle The FPS Counter"
+mouse_filter = 0
+text = "FPS Counter:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Frames Per Second Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Frames Per Second Check Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+tooltip_text = "Toggle The FPS Counter"
+
+[node name="Volume Slider Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Volume" type="Label" parent="Settings/Main/Scroll/Rows/Volume Slider Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Change The Master Volume"
+mouse_filter = 0
+text = "Master Volume:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Volume Slider" type="HSlider" parent="Settings/Main/Scroll/Rows/Volume Slider Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+tooltip_text = "Change The Master Volume"
+
+[node name="Sound Effects Volume Slider Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Sound Effects Volume" type="Label" parent="Settings/Main/Scroll/Rows/Sound Effects Volume Slider Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Change The Sound Effects Volume"
+mouse_filter = 0
+text = "Sound Effects Volume:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Sound Effects Volume Slider" type="HSlider" parent="Settings/Main/Scroll/Rows/Sound Effects Volume Slider Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+tooltip_text = "Change The Sound Effects Volume"
+
+[node name="Music Volume Slider Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Music Volume" type="Label" parent="Settings/Main/Scroll/Rows/Music Volume Slider Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Change The Music Volume"
+mouse_filter = 0
+text = "Music Volume:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Music Volume Slider" type="HSlider" parent="Settings/Main/Scroll/Rows/Music Volume Slider Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+tooltip_text = "Change The Music Volume"
+
+[node name="Field Of View Slider Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Field Of View" type="Label" parent="Settings/Main/Scroll/Rows/Field Of View Slider Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Change The Field Of View"
+mouse_filter = 0
+text = "FOV:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Field Of View Slider" type="HSlider" parent="Settings/Main/Scroll/Rows/Field Of View Slider Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+tooltip_text = "Change The Field Of View"
+min_value = 60.0
+max_value = 120.0
+value = 75.0
+
+[node name="Mouse Sensitivity Number Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Mouse Sensitivity" type="Label" parent="Settings/Main/Scroll/Rows/Mouse Sensitivity Number Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Sensitivity For The Mouse"
+mouse_filter = 0
+text = "Mouse Sensitivity:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Mouse Sensitivity Number" type="SpinBox" parent="Settings/Main/Scroll/Rows/Mouse Sensitivity Number Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 0)
+tooltip_text = "Sensitivity For The Mouse"
+min_value = 0.1
+step = 0.1
+value = 0.1
+
+[node name="VSync Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="VSync" type="Label" parent="Settings/Main/Scroll/Rows/VSync Check Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Toggle VSync Which Sync Your FPS To Your Monitors Refresh Rate To Prevent Screen Tearing"
+mouse_filter = 0
+text = "VSync:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="VSync Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/VSync Check Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+tooltip_text = "Toggle VSync Which Sync Your FPS To Your Monitors Refresh Rate To Prevent Screen Tearing"
+
+[node name="Frames Per Second Lock Number Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Frames Per Second Lock" type="Label" parent="Settings/Main/Scroll/Rows/Frames Per Second Lock Number Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Limits Your FPS To  A Number (Note:Put FPS Lock To 0 To Have No Limit)"
+mouse_filter = 0
+text = "FPS Lock:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Frames Per Second Lock Number" type="SpinBox" parent="Settings/Main/Scroll/Rows/Frames Per Second Lock Number Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 0)
+tooltip_text = "Limits Your FPS To  A Number (Note:Put FPS Lock To 0 To Have No Limit)"
+max_value = 999.0
+rounded = true
+
+[node name="Toggle Sprint Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Toggle Sprint" type="Label" parent="Settings/Main/Scroll/Rows/Toggle Sprint Check Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Makes So You Can Use Either Hold For Sprinting Or Toggling"
+mouse_filter = 0
+text = "Toggle Sprint:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Toggle Sprint Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Toggle Sprint Check Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+tooltip_text = "Makes So You Can Use Either Hold For Sprinting Or Toggling"
+
+[node name="Toggle Crouch Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Toggle Crouch" type="Label" parent="Settings/Main/Scroll/Rows/Toggle Crouch Check Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Makes So You Can Use Either Hold For Crouch Or Toggling"
+mouse_filter = 0
+text = "Toggle Crouch:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Toggle Crouch Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Toggle Crouch Check Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+tooltip_text = "Makes So You Can Use Either Hold For Crouch Or Toggling"
+
+[node name="No Shake Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="No Shake" type="Label" parent="Settings/Main/Scroll/Rows/No Shake Check Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Disables Any Kind Of Camera Movement,Such As Headbobbing"
+mouse_filter = 0
+text = "No Shake:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="No Shake Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/No Shake Check Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+tooltip_text = "Disables Any Kind Of Camera Movement,Such As Headbobbing"
+
+[node name="Speedometer Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Speedometer" type="Label" parent="Settings/Main/Scroll/Rows/Speedometer Check Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Adds A Speedometer"
+mouse_filter = 0
+text = "Speedometer:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Speedometer Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Speedometer Check Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+tooltip_text = "Adds A Speedometer"
+
+[node name="Minimap Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Minimap" type="Label" parent="Settings/Main/Scroll/Rows/Minimap Check Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Shows A Minimap In The Corner"
+mouse_filter = 0
+text = "Minimap:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Minimap Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Minimap Check Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+tooltip_text = "Shows A Minimap In The Corner"
+
+[node name="Anti-Aliasing Drop Down Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Anti-Aliasing" type="Label" parent="Settings/Main/Scroll/Rows/Anti-Aliasing Drop Down Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Use Anti-Aliasing For Better Looking Worlds"
+mouse_filter = 0
+text = "Anti-Aliasing:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Anti-Aliasing Drop Down" type="OptionButton" parent="Settings/Main/Scroll/Rows/Anti-Aliasing Drop Down Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+tooltip_text = "Use Anti-Aliasing For Better Looking Worlds"
+selected = 0
+item_count = 4
+popup/item_0/text = "Disabled"
+popup/item_0/id = 0
+popup/item_1/text = "2x"
+popup/item_1/id = 1
+popup/item_2/text = "4x"
+popup/item_2/id = 2
+popup/item_3/text = "8x"
+popup/item_3/id = 3
+
+[node name="Renderer Drop Down Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Renderer" type="Label" parent="Settings/Main/Scroll/Rows/Renderer Drop Down Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "The Renderer For The Game,Vulkan Is The Best Default,DirectX 12 Only Appears On Windows And Metal Only On macOS,OpenGL Is Better For Older Machines (Will Restart The Game)"
+mouse_filter = 0
+text = "Renderer:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Renderer Drop Down" type="OptionButton" parent="Settings/Main/Scroll/Rows/Renderer Drop Down Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+tooltip_text = "The Renderer For The Game,Vulkan Is The Best Default,DirectX 12 Only Appears On Windows And Metal Only On macOS,OpenGL Is Better For Older Machines (Will Restart The Game)"
+selected = 0
+item_count = 2
+popup/item_0/text = "Vulkan"
+popup/item_0/id = 0
+popup/item_1/text = "OpenGL"
+popup/item_1/id = 1
+
+[node name="Resolution Drop Down Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Resolution" type="Label" parent="Settings/Main/Scroll/Rows/Resolution Drop Down Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Resolution To Render At"
+mouse_filter = 0
+text = "Resolution:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Resolution Drop Down" type="OptionButton" parent="Settings/Main/Scroll/Rows/Resolution Drop Down Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+tooltip_text = "Resolution To Render At"
+
+[node name="No Flash Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="No Flash" type="Label" parent="Settings/Main/Scroll/Rows/No Flash Check Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Removes The Red Flashing When Getting Hurt"
+mouse_filter = 0
+text = "No Flash:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="No Flash Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/No Flash Check Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+tooltip_text = "Disables Damage Flash On Screen"
+
+[node name="Discord Rich Presence Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Discord Rich Presence" type="Label" parent="Settings/Main/Scroll/Rows/Discord Rich Presence Check Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Shows What You Are Doing In Discord"
+mouse_filter = 0
+text = "Discord Presence:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Discord Rich Presence Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Discord Rich Presence Check Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+tooltip_text = "Shows What You Are Doing In Discord"
+
+[node name="Language Drop Down Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Language" type="Label" parent="Settings/Main/Scroll/Rows/Language Drop Down Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Choose The Language Of The Game"
+mouse_filter = 0
+text = "Language:"
+vertical_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Language Drop Down" type="OptionButton" parent="Settings/Main/Scroll/Rows/Language Drop Down Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+tooltip_text = "Choose The Language Of The Game"
+
+[node name="Force Monogram Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Force Monogram" type="Label" parent="Settings/Main/Scroll/Rows/Force Monogram Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Keeps The Pixel Font For Every Language, Accented And Non Latin Characters Might Break The Translations"
+mouse_filter = 0
+text = "Force Monogram Font:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Force Monogram Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Force Monogram Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+tooltip_text = "Keeps The Pixel Font For Every Language, Accented And Non Latin Characters Might Break The Translations"
+
+[node name="Bottom" type="HBoxContainer" parent="Settings/Main"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 320.0
+offset_top = -72.0
+offset_right = -320.0
+offset_bottom = -16.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Back" type="Button" parent="Settings/Main/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Takes You Back To The Game Menu"
+text = "Back"
+
+[node name="Bindings" type="Button" parent="Settings/Main/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Change Your Key Bindings"
+text = "Bindings"
+
+[node name="Reset" type="Button" parent="Settings/Main/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Reset All Settings To Default"
+text = "Reset Settings"
+
+[node name="Main" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Resume" type="Button" parent="Main"]
+layout_mode = 0
+offset_top = 116.0
+offset_right = 176.0
+offset_bottom = 164.0
+tooltip_text = "Resume The Game"
+text = "Resume"
+
+[node name="Settings Button" type="Button" parent="Main" unique_id=1091338797]
+layout_mode = 0
+offset_top = 180.0
+offset_right = 176.0
+offset_bottom = 228.0
+tooltip_text = "Change The Settings"
+text = "Settings"
+
+[node name="Mods" type="Button" parent="Main" unique_id=398799800]
+layout_mode = 0
+offset_top = 244.0
+offset_right = 176.0
+offset_bottom = 292.0
+tooltip_text = "Manage Your Mods"
+text = "Mods"
+
+[node name="Back To Menu" type="Button" parent="Main" unique_id=1298330852]
+layout_mode = 0
+offset_top = 300.0
+offset_right = 176.0
+offset_bottom = 348.0
+tooltip_text = "Return Back To The Main Menu"
+text = "Go Back To Menu"
+
+[node name="Quit" type="Button" parent="Main" unique_id=1410713948]
+layout_mode = 0
+offset_top = 356.0
+offset_right = 176.0
+offset_bottom = 404.0
+tooltip_text = "Quit The Game"
+text = "Quit"
+
+[node name="Mods" type="Control" parent="." unique_id=1108390899]
+visible = false
+anchors_preset = 0
+offset_right = 1154.0
+offset_bottom = 648.0
+script = ExtResource("8_modui")
+
+[node name="Background" type="ColorRect" parent="Mods" unique_id=2114693843]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="Mod List" type="ScrollContainer" parent="Mods" unique_id=413817141]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 72.0
+offset_right = 1138.0
+offset_bottom = 556.0
+
+[node name="Mods" type="VBoxContainer" parent="Mods/Mod List" unique_id=1106624514]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Back" type="Button" parent="Mods" unique_id=647182703]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 600.0
+offset_right = 1152.0
+offset_bottom = 648.0
+tooltip_text = "Takes You Back To The Game Menu"
+text = "Back"

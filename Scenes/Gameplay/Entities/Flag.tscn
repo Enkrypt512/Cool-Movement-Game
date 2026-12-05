@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dpq8fl4ghj3cw"]
+
+[ext_resource type="Script" path="res://Scripts/Gameplay/Entities/Flag.gd" id="1_flag"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_flag"]
+radius = 0.7
+height = 3.4
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+top_radius = 1.1
+bottom_radius = 1.1
+height = 0.25
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flag"]
+albedo_color = Color(0.3, 0.6, 1.0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
+albedo_color = Color(0.3, 0.6, 1.0, 0.5)
+transparency = 1
+emission_enabled = true
+emission = Color(0.3, 0.6, 1.0, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pickup"]
+size = Vector3(4.0, 3.2, 4.0)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pole"]
+radius = 0.6
+height = 3.4
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_base"]
+radius = 1.1
+height = 0.25
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_flag"]
+properties/0/path = NodePath(".:position")
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:visible")
+properties/1/replication_mode = 1
+
+[node name="Flag" type="Node3D" unique_id=700000001]
+script = ExtResource("1_flag")
+
+[node name="Model" type="Node3D" parent="." unique_id=700000002]
+
+[node name="Flag Body" type="MeshInstance3D" parent="Model" unique_id=700000009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("CapsuleMesh_flag")
+surface_material_override/0 = SubResource("StandardMaterial3D_flag")
+
+[node name="Base" type="MeshInstance3D" parent="Model" unique_id=700000005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("CylinderMesh_base")
+surface_material_override/0 = SubResource("StandardMaterial3D_base")
+
+[node name="Collision Detection" type="Area3D" parent="." unique_id=700000006]
+
+[node name="Collision Shape" type="CollisionShape3D" parent="Collision Detection" unique_id=700000007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("BoxShape3D_pickup")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=700000010]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Pole Collision Shape" type="CollisionShape3D" parent="Collision" unique_id=700000011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CapsuleShape3D_pole")
+
+[node name="Base Collision Shape" type="CollisionShape3D" parent="Collision" unique_id=700000012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+shape = SubResource("CylinderShape3D_base")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="." unique_id=700000008]
+replication_config = SubResource("SceneReplicationConfig_flag")

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://ix4dcwjithc4"]
+
+[ext_resource type="Script" uid="uid://p2lfetdmn35c" path="res://Scripts/UI/Stage Select.gd" id="1_ssel"]
+
+[node name="Stage Select" type="Control" unique_id=398286344]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ssel")
+
+[node name="Background" type="ColorRect" parent="." unique_id=885914657]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="." unique_id=2146775440]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.1
+anchor_right = 0.5
+anchor_bottom = 0.18
+offset_left = -300.0
+offset_right = 300.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 56
+text = "Select Stage"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=1721501373]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.24
+anchor_right = 0.5
+anchor_bottom = 0.8
+offset_left = -400.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = -60.0
+
+[node name="Grid" type="GridContainer" parent="Scroll" unique_id=1530351459]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+columns = 3
+
+[node name="Back" type="Button" parent="." unique_id=2117725581]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.9
+anchor_bottom = 0.9
+offset_top = 6.0
+offset_right = 200.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 28
+text = "Back"
+
+[node name="Custom Stages" type="Button" parent="." unique_id=611242119]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.9
+anchor_bottom = 0.9
+offset_left = 220.0
+offset_top = 6.0
+offset_right = 520.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 28
+text = "Custom Stages"

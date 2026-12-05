@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://4h0jcih8oijc"]
+
+[ext_resource type="Script" uid="uid://b1hdbsmqte3i6" path="res://Scripts/Gameplay/Entities/Portal.gd" id="1_portal"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mouth"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.04
+radial_segments = 64
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_portal"]
+size = Vector3(1.6, 2.6, 1)
+
+[node name="Portal" type="Node3D" unique_id=1663177707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1004169)
+script = ExtResource("1_portal")
+
+[node name="Mouth" type="MeshInstance3D" parent="." unique_id=932651119]
+transform = Transform3D(1.5, 0, 0, 0, 0, -2.5, 0, 1, 0, 0, 0, -0.01618421)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_mouth")
+
+[node name="Trigger" type="Area3D" parent="." unique_id=244830294]
+collision_layer = 0
+monitorable = false
+
+[node name="Collision Shape" type="CollisionShape3D" parent="Trigger" unique_id=1375458472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+shape = SubResource("BoxShape3D_portal")
+
+[node name="Portal Viewport" type="SubViewport" parent="." unique_id=1833963782]
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 1
+
+[node name="Viewport Camera" type="Camera3D" parent="Portal Viewport" unique_id=2100507333]
+current = true

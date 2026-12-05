@@ -1,0 +1,60 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://cs68i5scaqmkd" path="res://Scripts/UI/Die.gd" id="1_die"]
+
+[node name="Died" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_die")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 180.0
+offset_right = 1000.0
+offset_bottom = 292.0
+tooltip_text = "You Died!"
+mouse_filter = 0
+theme_override_font_sizes/font_size = 100
+text = "You Died!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Retry" type="Button" parent="."]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 320.0
+offset_right = 715.0
+offset_bottom = 373.0
+tooltip_text = "Quit The Game"
+theme_override_font_sizes/font_size = 32
+text = "Retry (Y)"
+
+[node name="Return To Menu" type="Button" parent="."]
+layout_mode = 0
+offset_left = 389.0
+offset_top = 395.0
+offset_right = 714.0
+offset_bottom = 451.0
+tooltip_text = "Return To The Main Menu"
+theme_override_font_sizes/font_size = 32
+text = "Return To Menu"
+
+[node name="Quit" type="Button" parent="."]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 472.0
+offset_right = 715.0
+offset_bottom = 525.0
+tooltip_text = "Quit The Game"
+theme_override_font_sizes/font_size = 32
+text = "Quit"

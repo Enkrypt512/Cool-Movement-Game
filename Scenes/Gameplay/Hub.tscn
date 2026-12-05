@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cibdwpfcr081i"]
+
+[ext_resource type="Texture2D" uid="uid://u0rtaw1n3mvd" path="res://Assets/Textures/Grid.png" id="1_ye28g"]
+
+[sub_resource type="CapsuleShape3D" id="capsule_door"]
+radius = 2.2
+height = 5.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lndqn"]
+albedo_texture = ExtResource("1_ye28g")
+uv1_triplanar = true
+uv2_triplanar = true
+
+[sub_resource type="BoxShape3D" id="box_trigger"]
+size = Vector3(6, 5, 3)
+
+[node name="Hub" type="Node3D" unique_id=1171972175]
+
+[node name="Door" type="StaticBody3D" parent="." unique_id=1560472597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4024353, -10)
+
+[node name="Collision Shape" type="CollisionShape3D" parent="Door" unique_id=1067868036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("capsule_door")
+
+[node name="Door Mesh" type="CSGBox3D" parent="Door" unique_id=566084073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+size = Vector3(5, 6, 1)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Tunnel" type="CSGBox3D" parent="." unique_id=1841566165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6907797, 48.623886, -0.5)
+size = Vector3(12, 80.20117, 12)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1971924317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.095724106, -15.849808)
+use_collision = true
+size = Vector3(20, 1, 51.699615)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Celling" type="CSGBox3D" parent="." unique_id=1540485979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 38.86035, -23.27002)
+use_collision = true
+size = Vector3(20, 1, 66.54004)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Spawn Marker" type="Marker3D" parent="." unique_id=14442833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6907797, 34.411, 5.5)
+
+[node name="Door Trigger" type="Area3D" parent="." unique_id=679353321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+
+[node name="Collision Shape" type="CollisionShape3D" parent="Door Trigger" unique_id=1687223818]
+shape = SubResource("box_trigger")
+
+[node name="Walls" type="Node3D" parent="." unique_id=1246565821]
+
+[node name="First Wall" type="CSGBox3D" parent="Walls" unique_id=1504816479]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -10, 1.4042759, -25.540161)
+use_collision = true
+size = Vector3(75, 1, 71.08032)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Second Wall" type="CSGBox3D" parent="Walls" unique_id=1993638084]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 10.000001, 14.904276, -23)
+use_collision = true
+size = Vector3(50, 1, 66)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Third Wall" type="CSGBox3D" parent="Walls" unique_id=873814791]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, 0.59814453, -0.095724106, 9)
+use_collision = true
+size = Vector3(75, 1, 20.804)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Fourth Wall" type="CSGBox3D" parent="Walls" unique_id=676935486]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, 0.59814453, -0.095724106, -56.208496)
+use_collision = true
+size = Vector3(75, 1, 20.804)
+material = SubResource("StandardMaterial3D_lndqn")

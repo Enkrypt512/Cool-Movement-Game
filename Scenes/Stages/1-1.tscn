@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://chtvfwvngp7qj"]
+
+[ext_resource type="Texture2D" uid="uid://u0rtaw1n3mvd" path="res://Assets/Textures/Grid.png" id="1_k6atq"]
+[ext_resource type="Script" uid="uid://dui6luo8ed80s" path="res://Scripts/Stages/1-1/Trigger.gd" id="2_dpvtx"]
+[ext_resource type="Script" uid="uid://678uhu0j2nhs" path="res://Scripts/UI/Typewriter Label.gd" id="3_1i601"]
+[ext_resource type="PackedScene" uid="uid://dk1phfip1f663" path="res://Scenes/Gameplay/Enemies/Bow Enemy.tscn" id="4_yt430"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2821"]
+albedo_texture = ExtResource("1_k6atq")
+uv1_triplanar = true
+uv2_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k6atq"]
+size = Vector3(15, 7, 1)
+
+[node name="Stage Content" type="Node3D" unique_id=913813732]
+
+[node name="Walls" type="Node3D" parent="." unique_id=10099961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32)
+
+[node name="North Wall" type="CSGBox3D" parent="Walls" unique_id=1748186535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -21)
+use_collision = true
+size = Vector3(42, 6, 1)
+material = SubResource("StandardMaterial3D_d2821")
+
+[node name="First South Wall" type="CSGBox3D" parent="Walls" unique_id=1916864992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.378906, 2.5, 21)
+use_collision = true
+size = Vector3(13, 6, 1)
+material = SubResource("StandardMaterial3D_d2821")
+
+[node name="Second South Wall" type="CSGBox3D" parent="Walls" unique_id=945345844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.668699, 2.5, 21)
+use_collision = true
+size = Vector3(13, 6, 1)
+material = SubResource("StandardMaterial3D_d2821")
+
+[node name="West Wall" type="CSGBox3D" parent="Walls" unique_id=1037228266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 2.5, 0)
+use_collision = true
+size = Vector3(1, 6, 42)
+material = SubResource("StandardMaterial3D_d2821")
+
+[node name="East Wall" type="CSGBox3D" parent="Walls" unique_id=1604842013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 2.5, 0)
+use_collision = true
+size = Vector3(1, 6, 42)
+material = SubResource("StandardMaterial3D_d2821")
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=1075833029]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.14013672, -0.5000004, -31.5)
+use_collision = true
+size = Vector3(1, 42.280273, 43)
+material = SubResource("StandardMaterial3D_d2821")
+
+[node name="Celling" type="CSGBox3D" parent="." unique_id=932730715]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.14013672, 5.4999995, -31.810883)
+use_collision = true
+size = Vector3(1, 42.28, 43)
+material = SubResource("StandardMaterial3D_d2821")
+
+[node name="Triggers" type="Node3D" parent="." unique_id=1080210505]
+script = ExtResource("2_dpvtx")
+
+[node name="First Trigger" type="Area3D" parent="Triggers" unique_id=1360236013]
+
+[node name="Collision Shape" type="CollisionShape3D" parent="Triggers/First Trigger" unique_id=542537520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2978586, 2, -11)
+shape = SubResource("BoxShape3D_k6atq")
+
+[node name="Text" type="Label" parent="." unique_id=127598644]
+offset_left = 136.0
+offset_top = 528.0
+offset_right = 976.0
+offset_bottom = 554.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_1i601")
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1642485112]
+
+[node name="Enemy" type="Node3D" parent="Enemies" unique_id=1420046536]
+
+[node name="Ram Enemy" type="Node3D" parent="Enemies" unique_id=39133531]
+
+[node name="Bow Enemy" type="Node3D" parent="Enemies" unique_id=2016489812]
+
+[node name="1" parent="Enemies/Bow Enemy" unique_id=611555974 instance=ExtResource("4_yt430")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.92604, 2, -14)
+Attack_Cooldown = 0.5
+Shooting_Range = 40.0
+
+[node name="2" parent="Enemies/Bow Enemy" unique_id=1752643212 instance=ExtResource("4_yt430")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.92604, 2, -51.226563)
+Attack_Cooldown = 0.5
+Shooting_Range = 40.0
+
+[node name="3" parent="Enemies/Bow Enemy" unique_id=923043255 instance=ExtResource("4_yt430")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.07396, 2, -14)
+Attack_Cooldown = 0.5
+Shooting_Range = 40.0
+
+[node name="4" parent="Enemies/Bow Enemy" unique_id=1630989029 instance=ExtResource("4_yt430")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.07396, 2, -51.226563)
+Attack_Cooldown = 0.5
+Shooting_Range = 40.0

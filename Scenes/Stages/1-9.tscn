@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_stage"]
+albedo_color = Color(0.32, 0.32, 0.38, 1)
+
+[node name="Stage Content" type="Node3D"]
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="North Wall" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -21)
+size = Vector3(42, 6, 1)
+material = SubResource("mat_stage")
+use_collision = true
+
+[node name="South Wall" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 21)
+size = Vector3(42, 6, 1)
+material = SubResource("mat_stage")
+use_collision = true
+
+[node name="West Wall" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 2.5, 0)
+size = Vector3(1, 6, 42)
+material = SubResource("mat_stage")
+use_collision = true
+
+[node name="East Wall" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 2.5, 0)
+size = Vector3(1, 6, 42)
+material = SubResource("mat_stage")
+use_collision = true

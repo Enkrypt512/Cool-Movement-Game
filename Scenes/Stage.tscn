@@ -1,0 +1,465 @@
+[gd_scene format=3 uid="uid://baxjm4klc2die"]
+
+[ext_resource type="Script" uid="uid://lfv1lxar4cyi" path="res://Scripts/Gameplay/Stage.gd" id="1_stage"]
+[ext_resource type="Texture2D" uid="uid://u0rtaw1n3mvd" path="res://Assets/Textures/Grid.png" id="2_hece6"]
+[ext_resource type="Script" uid="uid://678uhu0j2nhs" path="res://Scripts/UI/Typewriter Label.gd" id="2_type"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/Died.tscn" id="5_died"]
+[ext_resource type="PackedScene" uid="uid://2rdumnoekfy3" path="res://Scenes/UI/InGame Menu.tscn" id="20_ingame"]
+[ext_resource type="AudioStream" uid="uid://06ycvmig1bh0" path="res://Assets/Music/Main Menu/1.wav" id="music_1"]
+[ext_resource type="AudioStream" uid="uid://b713rxj4iqhbd" path="res://Assets/Music/Main Menu/2.wav" id="music_2"]
+[ext_resource type="AudioStream" uid="uid://b4n7yjffpg1sr" path="res://Assets/Music/Main Menu/3.wav" id="music_3"]
+[ext_resource type="AudioStream" uid="uid://on1l880exo4i" path="res://Assets/Music/Main Menu/4.wav" id="music_4"]
+[ext_resource type="AudioStream" uid="uid://k88wis3yxtpk" path="res://Assets/Music/Main Menu/5.wav" id="music_5"]
+[ext_resource type="AudioStream" uid="uid://phkejds6lhx1" path="res://Assets/Music/Main Menu/6.wav" id="music_6"]
+[ext_resource type="AudioStream" uid="uid://cpcg8icr0btiy" path="res://Assets/Music/Main Menu/7.wav" id="music_7"]
+[ext_resource type="AudioStream" uid="uid://cppmhafnp3dmc" path="res://Assets/Music/Main Menu/8.wav" id="music_8"]
+[ext_resource type="AudioStream" uid="uid://4i4cdfdvupuo" path="res://Assets/Music/Main Menu/9.wav" id="music_9"]
+[ext_resource type="AudioStream" uid="uid://dx51wgow672ww" path="res://Assets/Music/Main Menu/10.wav" id="music_10"]
+[ext_resource type="AudioStream" uid="uid://cmj1tg7a084jn" path="res://Assets/Music/Main Menu/11.wav" id="music_11"]
+[ext_resource type="AudioStream" uid="uid://cgcdxucqpf76e" path="res://Assets/Music/Died.mp3" id="music_died"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+
+[sub_resource type="CapsuleShape3D" id="capsule_door"]
+radius = 2.2
+height = 5.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lndqn"]
+albedo_texture = ExtResource("2_hece6")
+uv1_triplanar = true
+uv2_triplanar = true
+
+[sub_resource type="BoxShape3D" id="box_trigger"]
+size = Vector3(6, 5, 3)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8rtjn"]
+height = 9.718965
+radius = 4.0
+
+[node name="Stage" type="Node3D" unique_id=1469165185]
+script = ExtResource("1_stage")
+
+[node name="Enviroment" type="Node3D" parent="." unique_id=1455669006]
+
+[node name="Sun" type="DirectionalLight3D" parent="Enviroment" unique_id=1680063757]
+transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, 0, 0)
+
+[node name="Environment" type="WorldEnvironment" parent="Enviroment" unique_id=822225755]
+environment = SubResource("env")
+
+[node name="Hub" type="Node3D" parent="." unique_id=1299300606]
+
+[node name="Door" type="StaticBody3D" parent="Hub" unique_id=928470750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4024353, -10)
+
+[node name="Collision Shape" type="CollisionShape3D" parent="Hub/Door" unique_id=1472189772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("capsule_door")
+
+[node name="Door Mesh" type="CSGBox3D" parent="Hub/Door" unique_id=1302455073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+size = Vector3(5, 6, 1)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Tunnel" type="CSGCombiner3D" parent="Hub" unique_id=1696715982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6907797, 48.623886, -0.5)
+
+[node name="Outer" type="CSGCylinder3D" parent="Hub/Tunnel" unique_id=760375286]
+radius = 6.0
+height = 80.20117
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Inner" type="CSGCylinder3D" parent="Hub/Tunnel" unique_id=1372331949]
+operation = 2
+radius = 4.5
+height = 82.0
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Floor" type="CSGBox3D" parent="Hub" unique_id=1659727845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030639648, -0.095724106, -0.082938194)
+use_collision = true
+size = Vector3(21, 1, 19)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Celling" type="CSGBox3D" parent="Hub" unique_id=972762918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 38.86035, -0.84680176)
+use_collision = true
+size = Vector3(20, 1, 21.693604)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Spawn Marker" type="Marker3D" parent="Hub" unique_id=759032704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6907797, 34.411, -0.5)
+
+[node name="Door Trigger" type="Area3D" parent="Hub" unique_id=719256256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+
+[node name="Collision Shape" type="CollisionShape3D" parent="Hub/Door Trigger" unique_id=811797091]
+shape = SubResource("box_trigger")
+
+[node name="Door Close Trigger" type="Area3D" parent="Hub" unique_id=765234118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -14)
+
+[node name="Collision Shape" type="CollisionShape3D" parent="Hub/Door Close Trigger" unique_id=765234119]
+shape = SubResource("box_trigger")
+
+[node name="Tunnel Cover" type="StaticBody3D" parent="Hub" unique_id=765234120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 9, -0.5)
+
+[node name="Tunnel Mesh" type="CSGCylinder3D" parent="Hub/Tunnel Cover" unique_id=765234122]
+use_collision = true
+radius = 6.0
+height = 1.0
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Walls" type="Node3D" parent="Hub" unique_id=1949056580]
+
+[node name="First Wall" type="CSGBox3D" parent="Hub/Walls" unique_id=1346121189]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -10, 1.4042759, -0.8522949)
+use_collision = true
+size = Vector3(75, 1, 20)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Second Wall" type="CSGBox3D" parent="Hub/Walls" unique_id=499227011]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 10.000001, 14.904276, -0.2772827)
+use_collision = true
+size = Vector3(50, 1, 19)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Third Wall" type="CSGBox3D" parent="Hub/Walls" unique_id=1346115885]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, -0.49396896, 0.8105259, 9)
+use_collision = true
+size = Vector3(76.813, 1, 20.518555)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Door Wall Left" type="CSGBox3D" parent="Hub/Walls" unique_id=1346115886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 19.439453, -10)
+use_collision = true
+size = Vector3(7.5, 39.878906, 1)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Door Wall Top" type="CSGBox3D" parent="Hub/Walls" unique_id=262968838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 22.899414, -10)
+use_collision = true
+size = Vector3(7.5, 32.958984, 1)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Door Wall Right" type="CSGBox3D" parent="Hub/Walls" unique_id=1346115887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 19.505737, -10)
+use_collision = true
+size = Vector3(7.5, 40.011475, 1)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Arena" type="Node3D" parent="." unique_id=1540214690]
+
+[node name="Stage Geometry" type="Node3D" parent="Arena" unique_id=738454986]
+
+[node name="Navigation Region" type="NavigationRegion3D" parent="Arena" unique_id=1649200001]
+
+[node name="Arena Floor" type="Node3D" parent="Arena" unique_id=1540214691]
+
+[node name="Win Ground" type="CSGCombiner3D" parent="Arena/Arena Floor" unique_id=1540214696]
+use_collision = true
+
+[node name="Platform" type="CSGBox3D" parent="Arena/Arena Floor/Win Ground" unique_id=1945286058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -80)
+use_collision = true
+size = Vector3(44, 1, 13)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Hole" type="CSGCylinder3D" parent="Arena/Arena Floor/Win Ground" unique_id=907127534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -80)
+operation = 2
+use_collision = true
+radius = 4.8
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Win Area" type="Node3D" parent="." unique_id=1827084530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -48.23903, 0)
+
+[node name="Win Trigger" type="Area3D" parent="Win Area" unique_id=722426693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 49.74, -78)
+
+[node name="Collision Shape" type="CollisionShape3D" parent="Win Area/Win Trigger" unique_id=1488321521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.108398914, -86.09473, -2.0606995)
+shape = SubResource("CylinderShape3D_8rtjn")
+
+[node name="Tunnel" type="CSGCombiner3D" parent="Win Area" unique_id=1004598048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, -80)
+
+[node name="Outer" type="CSGCylinder3D" parent="Win Area/Tunnel" unique_id=1759551401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -211.23338, 0)
+radius = 6.0
+height = 491.0
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Inner" type="CSGCylinder3D" parent="Win Area/Tunnel" unique_id=1964270611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -213.99998, 0)
+operation = 2
+radius = 4.5
+height = 500.0
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="Wall" type="CSGBox3D" parent="Win Area" unique_id=966578709]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, 0.59814453, 48.143303, -87)
+use_collision = true
+size = Vector3(75, 1, 20.804)
+material = SubResource("StandardMaterial3D_lndqn")
+
+[node name="User Interface Layer" type="CanvasLayer" parent="." unique_id=271718697]
+
+[node name="Stage Label" type="Label" parent="User Interface Layer" unique_id=831329764]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -258.0
+offset_right = 24.0
+offset_bottom = -288.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 60
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_type")
+
+[node name="Stage Heads Up Display" type="Control" parent="User Interface Layer" unique_id=271718698]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Frames Per Second Counter" type="Label" parent="User Interface Layer/Stage Heads Up Display" unique_id=1444186201]
+layout_mode = 0
+offset_left = 1092.0
+offset_right = 1179.0
+offset_bottom = 31.0
+
+[node name="Chat Log" type="RichTextLabel" parent="User Interface Layer/Stage Heads Up Display" unique_id=271718706]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -228.0
+offset_right = 644.0
+offset_bottom = -92.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+scroll_following = true
+
+[node name="Chat Input" type="LineEdit" parent="User Interface Layer/Stage Heads Up Display" unique_id=271718707]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -58.0
+offset_right = 524.0
+offset_bottom = -24.0
+grow_vertical = 0
+placeholder_text = "Type A Message And Press Enter...."
+
+[node name="Emoji Button" type="Button" parent="User Interface Layer/Stage Heads Up Display" unique_id=271718710]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 534.0
+offset_top = -56.0
+offset_right = 574.0
+offset_bottom = -24.0
+grow_vertical = 0
+text = "😊"
+
+[node name="Emoji Popup" type="PopupPanel" parent="User Interface Layer/Stage Heads Up Display" unique_id=271718711]
+
+[node name="Emoji Grid" type="GridContainer" parent="User Interface Layer/Stage Heads Up Display/Emoji Popup" unique_id=271718712]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 96.0
+offset_bottom = 96.0
+columns = 8
+
+[node name="Command Suggestions" type="PopupPanel" parent="User Interface Layer/Stage Heads Up Display" unique_id=271718708]
+
+[node name="Suggestion List" type="ItemList" parent="User Interface Layer/Stage Heads Up Display/Command Suggestions" unique_id=271718709]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 96.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InGame Menu" parent="User Interface Layer" unique_id=271718705 instance=ExtResource("20_ingame")]
+visible = false
+
+[node name="Results" type="Control" parent="User Interface Layer" unique_id=1087561851]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="User Interface Layer/Results" unique_id=96712756]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Rank Label" type="Label" parent="User Interface Layer/Results" unique_id=1987867300]
+layout_mode = 0
+offset_left = 960.0
+offset_top = 72.0
+offset_right = 1063.0
+offset_bottom = 153.0
+theme_override_font_sizes/font_size = 40
+text = "Rank:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rank" type="Label" parent="User Interface Layer/Results" unique_id=354452228]
+layout_mode = 0
+offset_left = 867.0
+offset_top = 136.0
+offset_right = 1152.0
+offset_bottom = 396.0
+theme_override_font_sizes/font_size = 150
+text = "S+++"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="User Interface Layer/Results" unique_id=1935131327]
+layout_mode = 0
+offset_top = 36.0
+offset_right = 1146.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 48
+text = "STAGE COMPLETE"
+horizontal_alignment = 1
+
+[node name="Stats" type="VBoxContainer" parent="User Interface Layer/Results" unique_id=380476506]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 146.0
+offset_right = -765.0
+offset_bottom = -356.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Kills Label" type="Label" parent="User Interface Layer/Results/Stats" unique_id=1602022663]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Damage Label" type="Label" parent="User Interface Layer/Results/Stats" unique_id=1541644750]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Time Label" type="Label" parent="User Interface Layer/Results/Stats" unique_id=1298256437]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="User Interface Layer/Results" unique_id=84155736]
+layout_mode = 1
+offset_top = 592.0
+offset_right = 688.0
+offset_bottom = 642.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Retry" type="Button" parent="User Interface Layer/Results/Buttons" unique_id=2110266786]
+custom_minimum_size = Vector2(160, 50)
+layout_mode = 2
+text = "Retry"
+
+[node name="Quit" type="Button" parent="User Interface Layer/Results/Buttons" unique_id=562279252]
+custom_minimum_size = Vector2(160, 50)
+layout_mode = 2
+text = "Quit"
+
+[node name="Back To Menu" type="Button" parent="User Interface Layer/Results/Buttons" unique_id=326501953]
+custom_minimum_size = Vector2(160, 50)
+layout_mode = 2
+text = "Back To Menu"
+
+[node name="Continue" type="Button" parent="User Interface Layer/Results/Buttons" unique_id=188807966]
+custom_minimum_size = Vector2(160, 50)
+layout_mode = 2
+text = "Continue"
+
+[node name="Died" parent="User Interface Layer" unique_id=1383641886 instance=ExtResource("5_died")]
+
+[node name="Music" type="Node" parent="." unique_id=674948551]
+
+[node name="1" type="AudioStreamPlayer" parent="Music" unique_id=899774285]
+stream = ExtResource("music_1")
+
+[node name="2" type="AudioStreamPlayer" parent="Music" unique_id=899774286]
+stream = ExtResource("music_2")
+
+[node name="3" type="AudioStreamPlayer" parent="Music" unique_id=899774287]
+stream = ExtResource("music_3")
+
+[node name="4" type="AudioStreamPlayer" parent="Music" unique_id=899774288]
+stream = ExtResource("music_4")
+
+[node name="5" type="AudioStreamPlayer" parent="Music" unique_id=899774289]
+stream = ExtResource("music_5")
+
+[node name="6" type="AudioStreamPlayer" parent="Music" unique_id=899774290]
+stream = ExtResource("music_6")
+
+[node name="7" type="AudioStreamPlayer" parent="Music" unique_id=899774291]
+stream = ExtResource("music_7")
+
+[node name="8" type="AudioStreamPlayer" parent="Music" unique_id=899774292]
+stream = ExtResource("music_8")
+
+[node name="9" type="AudioStreamPlayer" parent="Music" unique_id=899774293]
+stream = ExtResource("music_9")
+
+[node name="10" type="AudioStreamPlayer" parent="Music" unique_id=899774294]
+stream = ExtResource("music_10")
+
+[node name="11" type="AudioStreamPlayer" parent="Music" unique_id=899774295]
+stream = ExtResource("music_11")
+
+[node name="Died" type="AudioStreamPlayer" parent="Music" unique_id=1104968831]
+stream = ExtResource("music_died")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://neruci025lgq"
+path="res://.godot/imported/Slam.mp3-b2dbca99364a99104e32f634117274f5.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound Effects/Slam.mp3"
+dest_files=["res://.godot/imported/Slam.mp3-b2dbca99364a99104e32f634117274f5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,464 @@
+[gd_scene format=3 uid="uid://cn6lvr38nwug5"]
+
+[ext_resource type="Script" uid="uid://bkcwofi8qgox5" path="res://Scripts/Multiplayer/Multiplayer Map.gd" id="1_ebxv1"]
+[ext_resource type="Texture2D" uid="uid://cgk3qtrirrwte" path="res://Assets/Sky Texture/Sky.hdr" id="2_2xal0"]
+[ext_resource type="Texture2D" uid="uid://u0rtaw1n3mvd" path="res://Assets/Textures/Grid.png" id="3_ua115"]
+[ext_resource type="PackedScene" uid="uid://2rdumnoekfy3" path="res://Scenes/UI/InGame Menu.tscn" id="4_ingame"]
+[ext_resource type="PackedScene" uid="uid://dpq8fl4ghj3cw" path="res://Scenes/Gameplay/Entities/Flag.tscn" id="5_flag"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Entities/Portal Gun Pickup.tscn" id="99_portalpickup"]
+[ext_resource type="PackedScene" uid="uid://cgtbq8gv13p7s" path="res://Assets/Models/Main map.glb" id="98_map"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_pn0ev"]
+panorama = ExtResource("2_2xal0")
+
+[sub_resource type="Sky" id="Sky_rgh2o"]
+sky_material = SubResource("PanoramaSkyMaterial_pn0ev")
+
+[sub_resource type="Environment" id="Environment_pbw6q"]
+background_mode = 2
+sky = SubResource("Sky_rgh2o")
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plist"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pn0ev"]
+albedo_texture = ExtResource("3_ua115")
+uv1_triplanar = true
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_vy5pj"]
+size = Vector3(968.392, 1, 1000)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebxv1"]
+albedo_texture = ExtResource("3_ua115")
+uv1_triplanar = true
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_2xal0"]
+size = Vector3(1017.582, 1, 292.189)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ua115"]
+albedo_texture = ExtResource("3_ua115")
+uv1_triplanar = true
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_2hwue"]
+size = Vector3(1038.484, 1, 292.189)
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_wh3ht"]
+size = Vector3(960.524, 1, 292.189)
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_4b0tk"]
+size = Vector3(962.5, 1, 292.189)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2xal0"]
+albedo_texture = ExtResource("3_ua115")
+uv1_triplanar = true
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_ua115"]
+size = Vector3(968.392, 1, 1000)
+
+[node name="Multiplayer Map" type="Node3D" unique_id=24556887]
+script = ExtResource("1_ebxv1")
+
+[node name="Portal Gun Pickup" parent="." instance=ExtResource("99_portalpickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 3, 0)
+
+[node name="Environment" type="Node3D" parent="." unique_id=1691918294]
+
+[node name="Environment" type="WorldEnvironment" parent="Environment" unique_id=535780133]
+environment = SubResource("Environment_pbw6q")
+
+[node name="Sun" type="DirectionalLight3D" parent="Environment" unique_id=663386444]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 121.50572, 0)
+shadow_enabled = true
+
+[node name="Map" parent="." unique_id=246726063 instance=ExtResource("98_map")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.75, 4.8, 48)
+
+[node name="Spawn Locations" type="Node3D" parent="." unique_id=342430399]
+
+[node name="0" type="Node3D" parent="Spawn Locations" unique_id=307793379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 469, 4, 0)
+
+[node name="1" type="Node3D" parent="Spawn Locations" unique_id=1735589970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 461, 4, 0)
+
+[node name="2" type="Node3D" parent="Spawn Locations" unique_id=367051934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 453, 4, 0)
+
+[node name="3" type="Node3D" parent="Spawn Locations" unique_id=1058079641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 445, 4, 0)
+
+[node name="4" type="Node3D" parent="Spawn Locations" unique_id=1099322811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 437, 2, 0)
+
+[node name="5" type="Node3D" parent="Spawn Locations" unique_id=485227599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 429, 2, 0)
+
+[node name="6" type="Node3D" parent="Spawn Locations" unique_id=515313978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 421, 2, 0)
+
+[node name="7" type="Node3D" parent="Spawn Locations" unique_id=1518766347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -352, 4, 0)
+
+[node name="8" type="Node3D" parent="Spawn Locations" unique_id=1424209358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -360, 4, 0)
+
+[node name="9" type="Node3D" parent="Spawn Locations" unique_id=796733013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -368, 4, 0)
+
+[node name="10" type="Node3D" parent="Spawn Locations" unique_id=810476771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -376, 4, 0)
+
+[node name="11" type="Node3D" parent="Spawn Locations" unique_id=2020715089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384, 2, 0)
+
+[node name="12" type="Node3D" parent="Spawn Locations" unique_id=572136210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -392, 2, 0)
+
+[node name="13" type="Node3D" parent="Spawn Locations" unique_id=1510817606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -400, 2, 0)
+
+[node name="14" type="Node3D" parent="Spawn Locations" unique_id=810476772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -408, 2, 0)
+
+[node name="15" type="Node3D" parent="Spawn Locations" unique_id=810476773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -416, 2, 0)
+
+[node name="16" type="Node3D" parent="Spawn Locations" unique_id=810476774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -424, 2, 0)
+
+[node name="Cars" type="Node3D" parent="." unique_id=1707216813]
+
+[node name="Health Boxes" type="Node3D" parent="." unique_id=1833090730]
+
+[node name="Car Spawner" type="MultiplayerSpawner" parent="." unique_id=1230389007]
+spawn_path = NodePath("../Cars")
+
+[node name="Health Box Spawner" type="MultiplayerSpawner" parent="." unique_id=1620132952]
+spawn_path = NodePath("../Health Boxes")
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1707216814]
+
+[node name="Enemy Spawner" type="MultiplayerSpawner" parent="." unique_id=1620132953]
+spawn_path = NodePath("../Enemies")
+
+[node name="Heads Up Display" type="Control" parent="." unique_id=32563828]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Chat Log" type="RichTextLabel" parent="Heads Up Display" unique_id=123978536]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 380.0
+offset_right = 420.0
+offset_bottom = 560.0
+bbcode_enabled = true
+
+[node name="Chat Input" type="LineEdit" parent="Heads Up Display" unique_id=920011266]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 565.0
+offset_right = 420.0
+offset_bottom = 605.0
+placeholder_text = "Type A Message And Press Enter...."
+max_length = 200
+
+[node name="Command Suggestions" type="PopupPanel" parent="Heads Up Display" unique_id=1502585399]
+
+[node name="Suggestion List" type="ItemList" parent="Heads Up Display/Command Suggestions" unique_id=1610366530]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 96.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Emoji Button" type="Button" parent="Heads Up Display" unique_id=1585591260]
+visible = false
+layout_mode = 0
+offset_left = 425.0
+offset_top = 565.0
+offset_right = 455.0
+offset_bottom = 605.0
+text = "😊"
+
+[node name="Emoji Popup" type="PopupPanel" parent="Heads Up Display" unique_id=609217637]
+
+[node name="Emoji Grid" type="GridContainer" parent="Heads Up Display/Emoji Popup" unique_id=1663970028]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 96.0
+offset_bottom = 96.0
+columns = 8
+
+[node name="Time Left" type="Label" parent="Heads Up Display" unique_id=1751593184]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 60.0
+grow_horizontal = 2
+horizontal_alignment = 1
+
+[node name="Speedometer" type="Label" parent="Heads Up Display" unique_id=-1112447859]
+visible = false
+layout_mode = 0
+offset_top = 623.0
+offset_right = 128.0
+offset_bottom = 649.0
+theme_override_font_sizes/font_size = 32
+
+[node name="Capture The Flag Heads Up Display" type="VBoxContainer" parent="Heads Up Display" unique_id=700000101]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 130.0
+offset_right = -20.0
+offset_bottom = 260.0
+grow_horizontal = 0
+theme_override_constants/separation = 6
+
+[node name="Status" type="Label" parent="Heads Up Display/Capture The Flag Heads Up Display" unique_id=700000102]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Capture The Flag"
+horizontal_alignment = 1
+
+[node name="Blue" type="Label" parent="Heads Up Display/Capture The Flag Heads Up Display" unique_id=700000103]
+layout_mode = 2
+text = "Blue at base: 0.0s / 60s"
+horizontal_alignment = 1
+
+[node name="Red" type="Label" parent="Heads Up Display/Capture The Flag Heads Up Display" unique_id=700000104]
+layout_mode = 2
+text = "Red at base: 0.0s / 60s"
+horizontal_alignment = 1
+
+[node name="Waiting Overlay" type="ColorRect" parent="Heads Up Display" unique_id=365965301]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 260.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Waiting VBox" type="VBoxContainer" parent="Heads Up Display/Waiting Overlay" unique_id=26835565]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -110.0
+offset_right = 280.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="Heads Up Display/Waiting Overlay/Waiting VBox" unique_id=1636264869]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Waiting for the current match to end..."
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="Heads Up Display/Waiting Overlay/Waiting VBox" unique_id=679752388]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "You'll be sent in when the next round starts."
+horizontal_alignment = 1
+
+[node name="Round Time" type="Label" parent="Heads Up Display/Waiting Overlay/Waiting VBox" unique_id=29072965]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="Leave Match" type="Button" parent="Heads Up Display/Waiting Overlay/Waiting VBox" unique_id=1588106274]
+layout_mode = 2
+text = "Leave Match"
+
+[node name="Player List" type="ItemList" parent="Heads Up Display" unique_id=660114937]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_right = 220.0
+offset_bottom = 300.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_plist")
+
+[node name="Round Results" type="ColorRect" parent="Heads Up Display" unique_id=700000301]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+mouse_filter = 0
+
+[node name="Center" type="CenterContainer" parent="Heads Up Display/Round Results" unique_id=700000302]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Main VBox" type="VBoxContainer" parent="Heads Up Display/Round Results/Center" unique_id=700000303]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Title" type="Label" parent="Heads Up Display/Round Results/Center/Main VBox" unique_id=700000304]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_constants/outline_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 56
+text = "Round Over"
+horizontal_alignment = 1
+
+[node name="Winner Label" type="Label" parent="Heads Up Display/Round Results/Center/Main VBox" unique_id=700000305]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 1, 0.5, 1)
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="Podium" type="HBoxContainer" parent="Heads Up Display/Round Results/Center/Main VBox" unique_id=700000306]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Heads Up Display/Round Results/Center/Main VBox" unique_id=700000307]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Next Round" type="Button" parent="Heads Up Display/Round Results/Center/Main VBox/Buttons" unique_id=700000308]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 60)
+theme_override_font_sizes/font_size = 26
+text = "Next Round"
+
+[node name="Leave" type="Button" parent="Heads Up Display/Round Results/Center/Main VBox/Buttons" unique_id=700000309]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 60)
+theme_override_font_sizes/font_size = 26
+text = "Leave Match"
+
+[node name="Stage" type="Node3D" parent="." unique_id=26127673]
+
+[node name="Floor" type="CSGBox3D" parent="Stage" unique_id=1203339345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.627869, 0, 0)
+visible = false
+use_collision = true
+size = Vector3(968.39246, 1, 1000)
+material = SubResource("StandardMaterial3D_pn0ev")
+
+[node name="Occluder" type="OccluderInstance3D" parent="Stage/Floor" unique_id=2111543097]
+occluder = SubResource("BoxOccluder3D_vy5pj")
+
+[node name="First Wall" type="CSGBox3D" parent="Stage" unique_id=636762431]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 495.92847, 126.791016, 12.067505)
+visible = false
+use_collision = false
+size = Vector3(1017.58215, 1, 292.18896)
+material = SubResource("StandardMaterial3D_ebxv1")
+
+[node name="Occluder" type="OccluderInstance3D" parent="Stage/First Wall" unique_id=801305155]
+occluder = SubResource("BoxOccluder3D_2xal0")
+
+[node name="Second Wall" type="CSGBox3D" parent="Stage" unique_id=274187089]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -458.3498, 126.791016, 1.6167603)
+visible = false
+use_collision = false
+size = Vector3(1038.4836, 1, 292.18896)
+material = SubResource("StandardMaterial3D_ua115")
+
+[node name="Occluder" type="OccluderInstance3D" parent="Stage/Second Wall" unique_id=141294937]
+occluder = SubResource("BoxOccluder3D_2hwue")
+
+[node name="Third Wall" type="CSGBox3D" parent="Stage" unique_id=72628063]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.638855, 126.791016, -491.2519)
+visible = false
+use_collision = false
+size = Vector3(960.5237, 1, 292.18896)
+material = SubResource("StandardMaterial3D_ua115")
+
+[node name="Occluder" type="OccluderInstance3D" parent="Stage/Third Wall" unique_id=296192595]
+occluder = SubResource("BoxOccluder3D_wh3ht")
+
+[node name="Fourth Wall" type="CSGBox3D" parent="Stage" unique_id=2121445467]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 19.62677, 126.791016, 499.51062)
+visible = false
+use_collision = false
+size = Vector3(962.4995, 1, 292.18896)
+material = SubResource("StandardMaterial3D_ua115")
+
+[node name="Occluder" type="OccluderInstance3D" parent="Stage/Fourth Wall" unique_id=756702986]
+occluder = SubResource("BoxOccluder3D_4b0tk")
+
+[node name="Ceiling" type="CSGBox3D" parent="Stage" unique_id=760275680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.627869, 259, 0)
+visible = false
+layers = 2
+use_collision = false
+size = Vector3(968.39246, 1, 1000)
+material = SubResource("StandardMaterial3D_2xal0")
+
+[node name="Occluder" type="OccluderInstance3D" parent="Stage/Ceiling" unique_id=1506063283]
+occluder = SubResource("BoxOccluder3D_ua115")
+
+[node name="Capture The Flag" type="Node3D" parent="." unique_id=700000201]
+
+[node name="Flags" type="Node3D" parent="Capture The Flag" unique_id=700000202]
+
+[node name="Blue Flag" parent="Capture The Flag/Flags" unique_id=700000203 instance=ExtResource("5_flag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 445, 1, 0)
+
+[node name="Red Flag" parent="Capture The Flag/Flags" unique_id=700000204 instance=ExtResource("5_flag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -388, 1, 0)
+Team = "Red"
+
+[node name="Blue Base" type="Marker3D" parent="Capture The Flag" unique_id=700000205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 445, 1, 0)
+
+[node name="Red Base" type="Marker3D" parent="Capture The Flag" unique_id=700000206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -388, 1, 0)
+
+[node name="InGame Menu" parent="." unique_id=1644408041 instance=ExtResource("4_ingame")]
+visible = false
+

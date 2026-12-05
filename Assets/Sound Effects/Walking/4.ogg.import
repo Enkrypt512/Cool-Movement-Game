@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://orqphcoiwlu2"
+path="res://.godot/imported/4.ogg-97948c1b47d0611bb06ad80b5f8cfdec.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Sound Effects/Walking/4.ogg"
+dest_files=["res://.godot/imported/4.ogg-97948c1b47d0611bb06ad80b5f8cfdec.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ll5g2nmvy228"]
+
+[sub_resource type="StandardMaterial3D" id="mat_stage"]
+albedo_color = Color(0.32, 0.32, 0.38, 1)
+
+[node name="Stage Content" type="Node3D" unique_id=1498808798]
+
+[node name="Walls" type="Node3D" parent="." unique_id=1616772762]
+
+[node name="North Wall" type="CSGBox3D" parent="Walls" unique_id=64270986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -21)
+use_collision = true
+size = Vector3(42, 6, 1)
+material = SubResource("mat_stage")
+
+[node name="South Wall" type="CSGBox3D" parent="Walls" unique_id=1044760921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 21)
+use_collision = true
+size = Vector3(42, 6, 1)
+material = SubResource("mat_stage")
+
+[node name="West Wall" type="CSGBox3D" parent="Walls" unique_id=2099247247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 2.5, 0)
+use_collision = true
+size = Vector3(1, 6, 42)
+material = SubResource("mat_stage")
+
+[node name="East Wall" type="CSGBox3D" parent="Walls" unique_id=221589677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 2.5, 0)
+use_collision = true
+size = Vector3(1, 6, 42)
+material = SubResource("mat_stage")

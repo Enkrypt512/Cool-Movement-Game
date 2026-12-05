@@ -2,8 +2,8 @@
 
 Example: `feat: Add ledge grabbing`
 
-> The **Validate PR Title** check rejects any pull request whose title does not follow this
-> format, so set the title before you open the PR.
+> [!IMPORTANT]
+> The **Validate PR Title** check rejects any pull request whose title does not follow this format, so set the title before you open the PR.
 
 ## Description
 Provide a brief summary of the changes introduced in this pull request.

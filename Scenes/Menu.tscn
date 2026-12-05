@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bo4lgf8hrh8b3"]
 
-[ext_resource type="Script" uid="uid://dqywirb45cafe" path="res://Scripts/Menu.gd" id="1_3kf3n"]
-[ext_resource type="Script" uid="uid://dd5dmeacrppe8" path="res://Scripts/Multiplayer.gd" id="2_6pedr"]
+[ext_resource type="Script" uid="uid://dqywirb45cafe" path="res://Scripts/UI/Menu.gd" id="1_3kf3n"]
+[ext_resource type="Script" uid="uid://dd5dmeacrppe8" path="res://Scripts/Multiplayer/Multiplayer.gd" id="2_6pedr"]
+[ext_resource type="PackedScene" uid="uid://ix4dcwjithc4" path="res://Scenes/UI/Stage Select.tscn" id="3_a8aa6"]
 [ext_resource type="AudioStream" uid="uid://06ycvmig1bh0" path="res://Assets/Music/Main Menu/1.wav" id="3_syfuq"]
 [ext_resource type="AudioStream" uid="uid://b713rxj4iqhbd" path="res://Assets/Music/Main Menu/2.wav" id="4_byewe"]
 [ext_resource type="AudioStream" uid="uid://b4n7yjffpg1sr" path="res://Assets/Music/Main Menu/3.wav" id="5_a8aa6"]
@@ -13,6 +14,9 @@
 [ext_resource type="AudioStream" uid="uid://4i4cdfdvupuo" path="res://Assets/Music/Main Menu/9.wav" id="12_du1yi"]
 [ext_resource type="AudioStream" uid="uid://dx51wgow672ww" path="res://Assets/Music/Main Menu/10.wav" id="13_c0stj"]
 [ext_resource type="AudioStream" uid="uid://cmj1tg7a084jn" path="res://Assets/Music/Main Menu/11.wav" id="14_3feh0"]
+[ext_resource type="Script" uid="uid://b3mwat2kqp4w0" path="res://Scripts/Mod API/Mod UI.gd" id="15_x0ao6"]
+[ext_resource type="Script" uid="uid://cs6l74mf8rvsv" path="res://Scripts/UI/Settings.gd" id="16_settings"]
+[ext_resource type="Script" uid="uid://ce53n4alr2qp2" path="res://Scripts/Core/Binds.gd" id="17_binds"]
 
 [node name="Menu" type="Control" unique_id=1098213457]
 layout_mode = 3
@@ -43,44 +47,68 @@ offset_bottom = 168.0
 tooltip_text = "Start The Game"
 text = "Start"
 
+[node name="Stages" type="Button" parent="Main" unique_id=45654232]
+layout_mode = 0
+offset_top = 176.0
+offset_right = 176.0
+offset_bottom = 224.0
+tooltip_text = "Play Stages"
+text = "Stages"
+
 [node name="Settings Button" type="Button" parent="Main" unique_id=1091338797]
 layout_mode = 0
-offset_top = 180.0
+offset_top = 232.0
 offset_right = 176.0
-offset_bottom = 228.0
+offset_bottom = 280.0
 tooltip_text = "Change The Settings"
 text = "Settings"
 
 [node name="Credits Button" type="Button" parent="Main" unique_id=1800972824]
 layout_mode = 0
-offset_top = 243.0
+offset_top = 288.0
 offset_right = 176.0
-offset_bottom = 291.0
+offset_bottom = 336.0
 tooltip_text = "Quit The Game"
 text = "Credits
 "
 
-[node name="Keys Button" type="Button" parent="Main" unique_id=1910658138]
+[node name="Binds Button" type="Button" parent="Main" unique_id=1910658138]
 layout_mode = 0
-offset_top = 299.0
+offset_top = 344.0
 offset_right = 176.0
-offset_bottom = 347.0
-tooltip_text = "Quit The Game"
-text = "Keys"
+offset_bottom = 392.0
+tooltip_text = "Change Your Key Bindings"
+text = "Binds"
+
+[node name="Multiplayer Button" type="Button" parent="Main" unique_id=510065428]
+layout_mode = 0
+offset_top = 400.0
+offset_right = 176.0
+offset_bottom = 448.0
+tooltip_text = "Play Multiplayer"
+text = "LAN Multiplayer"
+
+[node name="Mods" type="Button" parent="Main" unique_id=398799800]
+layout_mode = 0
+offset_top = 456.0
+offset_right = 176.0
+offset_bottom = 504.0
+tooltip_text = "Play Multiplayer"
+text = "Mods"
 
 [node name="Quit" type="Button" parent="Main" unique_id=1410713948]
 layout_mode = 0
-offset_top = 355.0
+offset_top = 512.0
 offset_right = 176.0
-offset_bottom = 403.0
+offset_bottom = 560.0
 tooltip_text = "Quit The Game"
 text = "Quit"
 
-[node name="FPS Counter" type="Label" parent="Main" unique_id=1160444725]
+[node name="Frames Per Second Counter" type="Label" parent="Main" unique_id=1160444725]
 layout_mode = 0
-offset_left = 1109.0
-offset_right = 1229.0
-offset_bottom = 40.0
+offset_left = 1092.0
+offset_right = 1179.0
+offset_bottom = 31.0
 
 [node name="Multiplayer" type="Control" parent="." unique_id=1866732488]
 visible = false
@@ -90,9 +118,9 @@ offset_right = 40.0
 offset_bottom = 41.0
 script = ExtResource("2_6pedr")
 
-[node name="ColorRect" type="ColorRect" parent="Multiplayer" unique_id=1906324769]
+[node name="Background" type="ColorRect" parent="Multiplayer" unique_id=1906324769]
 layout_mode = 0
-offset_right = 1336.0
+offset_right = 1154.0
 offset_bottom = 648.0
 color = Color(0, 0, 0, 1)
 
@@ -102,12 +130,27 @@ offset_right = 288.0
 offset_bottom = 72.0
 text = "Host A Game"
 
+[node name="Stop Hosting" type="Button" parent="Multiplayer" unique_id=6790999]
+visible = false
+layout_mode = 0
+offset_right = 288.0
+offset_bottom = 72.0
+text = "Stop Hosting"
+
 [node name="Join" type="Button" parent="Multiplayer" unique_id=2037537452]
 layout_mode = 0
 offset_top = 144.0
 offset_right = 288.0
 offset_bottom = 216.0
 text = "Join A Game"
+
+[node name="Leave" type="Button" parent="Multiplayer" unique_id=6791000]
+visible = false
+layout_mode = 0
+offset_top = 144.0
+offset_right = 288.0
+offset_bottom = 216.0
+text = "Leave"
 
 [node name="Start Game" type="Button" parent="Multiplayer" unique_id=1849373933]
 layout_mode = 0
@@ -121,7 +164,186 @@ layout_mode = 0
 offset_left = 360.0
 offset_right = 880.0
 offset_bottom = 40.0
-placeholder_text = "Enter Your Username..."
+placeholder_text = "Enter Your Username...."
+max_length = 40
+
+[node name="Server List" type="ItemList" parent="Multiplayer" unique_id=510065409]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 60.0
+offset_right = 900.0
+offset_bottom = 300.0
+
+[node name="Refresh" type="Button" parent="Multiplayer" unique_id=510065410]
+layout_mode = 0
+offset_left = 905.0
+offset_top = 60.0
+offset_right = 1000.0
+offset_bottom = 100.0
+text = "Refresh"
+
+[node name="Player List" type="ItemList" parent="Multiplayer" unique_id=510065411]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 310.0
+offset_right = 900.0
+offset_bottom = 430.0
+
+[node name="Chat Log" type="RichTextLabel" parent="Multiplayer" unique_id=510065412]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 440.0
+offset_right = 1160.0
+offset_bottom = 610.0
+bbcode_enabled = true
+scroll_following = true
+
+[node name="Chat Input" type="LineEdit" parent="Multiplayer" unique_id=510065413]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 599.0
+offset_right = 1056.0
+offset_bottom = 639.0
+placeholder_text = "Type A Message And Press Enter...."
+max_length = 200
+
+[node name="Command Suggestions" type="PopupPanel" parent="Multiplayer" unique_id=510065414]
+
+[node name="Suggestion List" type="ItemList" parent="Multiplayer/Command Suggestions" unique_id=510065415]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 96.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Emoji Button" type="Button" parent="Multiplayer" unique_id=1098931848]
+layout_mode = 0
+offset_left = 1061.0
+offset_top = 599.0
+offset_right = 1111.0
+offset_bottom = 639.0
+text = "😊"
+
+[node name="Emoji Popup" type="PopupPanel" parent="Multiplayer" unique_id=1672855760]
+oversampling_override = 1.0
+hdr_output_requested = true
+
+[node name="Emoji Grid" type="GridContainer" parent="Multiplayer/Emoji Popup" unique_id=311962941]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 96.0
+offset_bottom = 96.0
+columns = 8
+
+[node name="Status" type="Label" parent="Multiplayer" unique_id=510065430]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 564.0
+offset_right = 711.0
+offset_bottom = 592.0
+theme_override_font_sizes/font_size = 18
+
+[node name="Players In Menu" type="Label" parent="Multiplayer" unique_id=1682042080]
+layout_mode = 0
+offset_left = 905.0
+offset_top = 328.0
+offset_right = 1180.0
+offset_bottom = 360.0
+theme_override_font_sizes/font_size = 18
+text = "Players in menu: 0"
+
+[node name="Back" type="Button" parent="Multiplayer" unique_id=510065429]
+layout_mode = 0
+offset_left = 905.0
+offset_top = 1.0
+offset_right = 1000.0
+offset_bottom = 41.0
+tooltip_text = "Takes You Back To The Main Menu"
+text = "Back"
+
+[node name="IP Address" type="LineEdit" parent="Multiplayer" unique_id=510065431]
+layout_mode = 0
+offset_left = 905.0
+offset_top = 110.0
+offset_right = 1153.0
+offset_bottom = 150.0
+placeholder_text = "IP Address (e.g. 192.168.1.5:8789)"
+
+[node name="Server Password" type="LineEdit" parent="Multiplayer" unique_id=510065432]
+layout_mode = 0
+offset_left = 905.0
+offset_top = 160.0
+offset_right = 1158.0
+offset_bottom = 200.0
+placeholder_text = "Server Password (optional)"
+secret = true
+
+[node name="Max Players Label" type="Label" parent="Multiplayer" unique_id=1209988241]
+layout_mode = 0
+offset_left = 905.0
+offset_top = 222.0
+offset_right = 979.0
+offset_bottom = 237.0
+text = "Max Players:"
+
+[node name="Max Players Spin" type="SpinBox" parent="Multiplayer" unique_id=1831865029]
+layout_mode = 0
+offset_left = 984.0
+offset_top = 215.0
+offset_right = 1144.0
+offset_bottom = 251.0
+min_value = 2.0
+max_value = 32.0
+value = 32.0
+rounded = true
+
+[node name="Game Mode Label" type="Label" parent="Multiplayer" unique_id=999900901]
+layout_mode = 0
+offset_left = 905.0
+offset_top = 270.0
+offset_right = 990.0
+offset_bottom = 285.0
+text = "Game Mode:"
+
+[node name="Game Mode Select" type="OptionButton" parent="Multiplayer" unique_id=999900902]
+layout_mode = 0
+offset_left = 984.0
+offset_top = 263.0
+offset_right = 1144.0
+offset_bottom = 299.0
+selected = 0
+item_count = 5
+popup/item_0/text = "Team Deathmatch (TDM)"
+popup/item_0/id = 0
+popup/item_1/text = "Free For All (FFA)"
+popup/item_1/id = 1
+popup/item_2/text = "Capture The Flag (CTF)"
+popup/item_2/id = 2
+popup/item_3/text = "Enemy Swarm"
+popup/item_3/id = 3
+popup/item_4/text = "Stages"
+popup/item_4/id = 4
+
+[node name="Stage Select Label" type="Label" parent="Multiplayer" unique_id=999900903]
+visible = false
+layout_mode = 0
+offset_left = 905.0
+offset_top = 320.0
+offset_right = 990.0
+offset_bottom = 335.0
+text = "Stage:"
+
+[node name="Stage Select Dropdown" type="OptionButton" parent="Multiplayer" unique_id=999900904]
+visible = false
+layout_mode = 0
+offset_left = 984.0
+offset_top = 313.0
+offset_right = 1144.0
+offset_bottom = 349.0
 
 [node name="Credits" type="Control" parent="." unique_id=565533374]
 visible = false
@@ -141,387 +363,383 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Title" type="Label" parent="Credits" unique_id=135020700]
 layout_mode = 0
-offset_right = 253.0
-offset_bottom = 64.0
+offset_top = -13.0
+offset_right = 192.0
+offset_bottom = 38.0
 theme_override_font_sizes/font_size = 64
 text = "Credits:"
 vertical_alignment = 1
 
 [node name="Credits" type="Label" parent="Credits" unique_id=172232235]
 layout_mode = 0
-offset_top = 81.0
-offset_right = 612.0
-offset_bottom = 225.0
+offset_left = -1.0
+offset_top = 29.0
+offset_right = 611.0
+offset_bottom = 620.0
 theme_override_font_sizes/font_size = 32
-text = "rem: For Playtesting
-Kenney: For Most Of The Assets
-Lukky: For The Base Movement Code
-Datagoblin: For The Monogram Font
-Greg Zaal And Jarod Guest: For The Sky Texture 
-Pichuliru: For The Smoke Grenade Model 
-JoyTree Studios:  For The Grenade Texture 
-musdasch: For The Bullet Decal Texture
-plaggy: For The Knife Model And The Arrow Model
-LiamOsler: For The Bow Model
-Dragon Studio: For The Slamming SFX
-rubberduck: For The Changing Gun SFX
-kyles: For The Shooting SFX
-thatguynm: For Most Of The Music
-qubodup: For The Explosion SFX
-SeKa: For The Dying Music
-teeeece: For The Flashbang SFX
+text = "rem: For playtesting
+Kenney: For (most) of the assets
+Lukky: For the base movement code
+Datagoblin: For the monogram font
+Greg Zaal and Jarod Guest: For the sky texture
+Pichuliru: For the smoke grenade model
+JoyTree Studios: For the grenade texture
+musdasch: For the bullet decal texture
+plaggy: For the knife model and the arrow model
+LiamOsler: For the bow model
+Dragon Studio: For the slamming SFX
+rubberduck: For the changing gun SFX
+kyles: For the shooting SFX
+thatguynm: For (most) of the music
+qubodup: For the explosion SFX
+SeKa: For the dying music
+teeeece: For the flashbang SFX
+ambientCG: For the rope texture
+Typur: For the map model
+Lilly Kyu: For the space challenge triangle texture
 And You! For Playing <3"
 
-[node name="Quit" type="Button" parent="Credits" unique_id=1239328411]
+[node name="Back" type="Button" parent="Credits" unique_id=1239328411]
 layout_mode = 0
 offset_top = 600.0
 offset_right = 176.0
 offset_bottom = 648.0
-tooltip_text = "Quit The Settings Menu"
-text = "Quit"
-
-[node name="Keys" type="Control" parent="." unique_id=732458445]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Background" type="ColorRect" parent="Keys" unique_id=1846048970]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 28.8
-anchor_bottom = 16.225
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.08627451, 0.08627451, 0.08627451, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="Title" type="Label" parent="Keys" unique_id=1110542697]
-layout_mode = 0
-offset_top = -8.0
-offset_right = 96.0
-offset_bottom = 43.0
-theme_override_font_sizes/font_size = 64
-text = "Keys"
-
-[node name="Keys" type="Label" parent="Keys" unique_id=1844187327]
-layout_mode = 0
-offset_top = 48.0
-offset_right = 279.0
-offset_bottom = 441.0
-theme_override_font_sizes/font_size = 24
-text = "WASD/Arrow Keys:Move
-Mouse:Look Around
-LMB:Shoot
-RMB:Aim Down Sight
-Space:Jump
-Shift:Sprint
-Control:Crouch
-Alt:Freelook
-E:Change Gun
-X:Dash
-N:Grapple Hook
-G:Throw Grenade
-B:Throw Smoke Grenade
-C:Throw Flashbomb
-Escape:Bring Up The InGame Menu
-F11:Toggle Fullscreen
-F:Enter The Car
-Z:Brake
-Q/R:Peek Right/Left"
-
-[node name="Quit" type="Button" parent="Keys" unique_id=164897926]
-layout_mode = 0
-offset_top = 600.0
-offset_right = 176.0
-offset_bottom = 648.0
-tooltip_text = "Quit The Settings Menu"
-text = "Quit"
+tooltip_text = "Takes You Back To The Main Menu"
+text = "Back"
 
 [node name="Settings" type="Control" parent="." unique_id=2128066149]
 visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("16_settings")
 
 [node name="Background" type="ColorRect" parent="Settings" unique_id=1122036738]
 layout_mode = 0
-offset_right = 1384.0
-offset_bottom = 648.0
+offset_right = 1165.0
+offset_bottom = 682.0
 color = Color(0.0871127, 0.08711269, 0.08711269, 1)
 
-[node name="Quit" type="Button" parent="Settings" unique_id=1726420477]
-layout_mode = 0
-offset_top = 600.0
-offset_right = 176.0
-offset_bottom = 648.0
-tooltip_text = "Quit The Settings Menu"
-text = "Quit"
+[node name="Main" type="Control" parent="Settings" unique_id=1376372045]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Main" type="Control" parent="Settings" unique_id=864585042]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Bindings" type="Button" parent="Settings/Main" unique_id=11927939]
-layout_mode = 0
-offset_left = 200.0
-offset_top = 598.0
-offset_right = 376.0
-offset_bottom = 646.0
-tooltip_text = "Rebind Keys"
-text = "Bind Keys"
-
-[node name="Title" type="Label" parent="Settings/Main" unique_id=881160778]
-layout_mode = 0
-offset_right = 288.0
-offset_bottom = 64.0
-tooltip_text = "Settings"
-mouse_filter = 0
-theme_override_font_sizes/font_size = 30
+[node name="Title" type="Label" parent="Settings/Main" unique_id=698088131]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_top = -15.0
+offset_right = 352.0
+offset_bottom = 37.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
 text = "Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Fullscreen" type="Label" parent="Settings/Main" unique_id=1105777094]
-layout_mode = 0
-offset_top = 56.0
-offset_right = 200.0
-offset_bottom = 96.0
+[node name="Scroll" type="ScrollContainer" parent="Settings/Main" unique_id=1783998382]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 59.026665
+offset_right = -2.2731934
+offset_bottom = -2.400879
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Settings/Main/Scroll" unique_id=1123306250]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Fullscreen Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=519294295]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Fullscreen" type="Label" parent="Settings/Main/Scroll/Rows/Fullscreen Check Row" unique_id=2024837361]
+layout_mode = 2
+size_flags_horizontal = 3
 tooltip_text = "Toggle Fullscreen Mode"
 mouse_filter = 0
 text = "Fullscreen:"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="FPS" type="Label" parent="Settings/Main" unique_id=1055504926]
-layout_mode = 0
-offset_top = 93.0
-offset_right = 200.0
-offset_bottom = 133.0
+[node name="Fullscreen Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Fullscreen Check Row" unique_id=1662612121]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+tooltip_text = "Toggles Fullscreen Mode"
+
+[node name="Frames Per Second Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=534629435]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Frames Per Second" type="Label" parent="Settings/Main/Scroll/Rows/Frames Per Second Check Row" unique_id=1374875682]
+layout_mode = 2
+size_flags_horizontal = 3
 tooltip_text = "Toggle The FPS Counter"
 mouse_filter = 0
 text = "FPS Counter:"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Volume" type="Label" parent="Settings/Main" unique_id=905390719]
-layout_mode = 0
-offset_top = 130.0
-offset_right = 200.0
-offset_bottom = 170.0
-tooltip_text = "Change SFX Volume"
+[node name="Frames Per Second Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Frames Per Second Check Row" unique_id=1470250534]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+tooltip_text = "Toggle The FPS Counter"
+
+[node name="Volume Slider Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=1532729077]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Volume" type="Label" parent="Settings/Main/Scroll/Rows/Volume Slider Row" unique_id=191615802]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Change The Master Volume"
 mouse_filter = 0
-text = "SFX Volume:"
-horizontal_alignment = 1
+text = "Master Volume:"
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Mouse Sensitivity" type="Label" parent="Settings/Main" unique_id=1144797807]
-layout_mode = 0
-offset_top = 166.0
-offset_right = 200.0
-offset_bottom = 206.0
+[node name="Volume Slider" type="HSlider" parent="Settings/Main/Scroll/Rows/Volume Slider Row" unique_id=1691143476]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+tooltip_text = "Change The Master Volume"
+
+[node name="Sound Effects Volume Slider Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=45618913]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Sound Effects Volume" type="Label" parent="Settings/Main/Scroll/Rows/Sound Effects Volume Slider Row" unique_id=881956300]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Change The Sound Effects Volume"
+mouse_filter = 0
+text = "Sound Effects Volume:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Sound Effects Volume Slider" type="HSlider" parent="Settings/Main/Scroll/Rows/Sound Effects Volume Slider Row" unique_id=518517126]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+tooltip_text = "Change The Sound Effects Volume"
+
+[node name="Music Volume Slider Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=1463473135]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Music Volume" type="Label" parent="Settings/Main/Scroll/Rows/Music Volume Slider Row" unique_id=908873694]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Change The Music Volume"
+mouse_filter = 0
+text = "Music Volume:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Music Volume Slider" type="HSlider" parent="Settings/Main/Scroll/Rows/Music Volume Slider Row" unique_id=1039878821]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+tooltip_text = "Change The Music Volume"
+
+[node name="Field Of View Slider Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=1170223135]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Field Of View" type="Label" parent="Settings/Main/Scroll/Rows/Field Of View Slider Row" unique_id=1700524802]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Change The Field Of View"
+mouse_filter = 0
+text = "FOV:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Field Of View Slider" type="HSlider" parent="Settings/Main/Scroll/Rows/Field Of View Slider Row" unique_id=1836070936]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+tooltip_text = "Change The Field Of View"
+min_value = 60.0
+max_value = 120.0
+value = 75.0
+
+[node name="Mouse Sensitivity Number Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=805035631]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Mouse Sensitivity" type="Label" parent="Settings/Main/Scroll/Rows/Mouse Sensitivity Number Row" unique_id=209453394]
+layout_mode = 2
+size_flags_horizontal = 3
 tooltip_text = "Sensitivity For The Mouse"
 mouse_filter = 0
 text = "Mouse Sensitivity:"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="VSync" type="Label" parent="Settings/Main" unique_id=913089098]
-layout_mode = 0
-offset_top = 214.0
-offset_right = 200.0
-offset_bottom = 254.0
-tooltip_text = "Toggle VSync Which Syncs Your FPS To Your Monitor's Refresh Rate To Prevent Screen Tearing"
-mouse_filter = 0
-text = "VSync:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="FPS Lock" type="Label" parent="Settings/Main" unique_id=1940814078]
-layout_mode = 0
-offset_top = 262.0
-offset_right = 200.0
-offset_bottom = 302.0
-tooltip_text = "Limits Your FPS To A Number (Note: Put FPS Lock To 0 To Have No Limit)"
-mouse_filter = 0
-text = "FPS Lock:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Toggle Sprint" type="Label" parent="Settings/Main" unique_id=467306033]
-layout_mode = 0
-offset_top = 302.0
-offset_right = 200.0
-offset_bottom = 342.0
-tooltip_text = "Lets You Use Either Hold For Sprinting Or Toggling"
-mouse_filter = 0
-text = "Toggle Sprint:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Toggle Crouch" type="Label" parent="Settings/Main" unique_id=704340684]
-layout_mode = 0
-offset_top = 350.0
-offset_right = 200.0
-offset_bottom = 390.0
-tooltip_text = "Lets You Use Either Hold For Crouch Or Toggling"
-mouse_filter = 0
-text = "Toggle Crouch:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="No Shake" type="Label" parent="Settings/Main" unique_id=978449969]
-layout_mode = 0
-offset_top = 398.0
-offset_right = 200.0
-offset_bottom = 438.0
-tooltip_text = "Disables Any Kind Of Camera Movement, Such As Headbobbing"
-mouse_filter = 0
-text = "No Shake:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Speedometer" type="Label" parent="Settings/Main" unique_id=1064702596]
-layout_mode = 0
-offset_top = 446.0
-offset_right = 200.0
-offset_bottom = 486.0
-tooltip_text = "Adds A Speedometer
-"
-mouse_filter = 0
-text = "Speedometer:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Anti-Aliasing" type="Label" parent="Settings/Main" unique_id=1549859194]
-layout_mode = 0
-offset_top = 486.0
-offset_right = 200.0
-offset_bottom = 526.0
-tooltip_text = "Use Anti-Aliasing For Better-Looking Worlds
-"
-mouse_filter = 0
-text = "Anti-Aliasing:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Renderer" type="Label" parent="Settings/Main" unique_id=1091358899]
-layout_mode = 0
-offset_top = 526.0
-offset_right = 200.0
-offset_bottom = 566.0
-tooltip_text = "The Renderer For The Game, Vulkan Is Better For Modern Machines, OpenGL Is Better For Older Machines (Will Restart The Game)
-"
-mouse_filter = 0
-text = "Renderer:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Resolution" type="Label" parent="Settings/Main" unique_id=1924374390]
-layout_mode = 0
-offset_top = 558.0
-offset_right = 200.0
-offset_bottom = 598.0
-tooltip_text = "Resolution To Render At
-"
-mouse_filter = 0
-text = "Resolution:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Fullscreen Check" type="CheckBox" parent="Settings/Main" unique_id=1497556539]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 64.0
-offset_right = 224.0
-offset_bottom = 96.0
-tooltip_text = "Toggles Fullscreen Mode"
-
-[node name="FPS Check" type="CheckBox" parent="Settings/Main" unique_id=1780474178]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 102.0
-offset_right = 224.0
-offset_bottom = 134.0
-tooltip_text = "Toggle The FPS Counter"
-
-[node name="Volume Slider" type="HSlider" parent="Settings/Main" unique_id=1343113603]
-layout_mode = 0
-offset_left = 165.0
-offset_top = 144.0
-offset_right = 325.0
-offset_bottom = 160.0
-tooltip_text = "Change SFX Volume"
-
-[node name="Mouse Sensitivity Number" type="SpinBox" parent="Settings/Main" unique_id=328936289]
-layout_mode = 0
-offset_left = 184.0
-offset_top = 176.0
-offset_right = 270.5
-offset_bottom = 207.0
+[node name="Mouse Sensitivity Number" type="SpinBox" parent="Settings/Main/Scroll/Rows/Mouse Sensitivity Number Row" unique_id=1135353260]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
 tooltip_text = "Sensitivity For The Mouse"
 min_value = 0.1
 step = 0.1
 value = 0.1
 
-[node name="VSync Check" type="CheckBox" parent="Settings/Main" unique_id=1815552781]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 222.0
-offset_right = 224.0
-offset_bottom = 254.0
-tooltip_text = "Toggle VSync Which Syncs Your FPS To Your Monitor's Refresh Rate To Prevent Screen Tearing"
+[node name="VSync Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=81710665]
+layout_mode = 2
+theme_override_constants/separation = 12
 
-[node name="FPS Lock Number" type="SpinBox" parent="Settings/Main" unique_id=2076563838]
-layout_mode = 0
-offset_left = 184.0
-offset_top = 264.0
-offset_right = 270.5
-offset_bottom = 295.0
-tooltip_text = "Limits Your FPS To A Number (Note: Put FPS Lock To 0 To Have No Limit)"
+[node name="VSync" type="Label" parent="Settings/Main/Scroll/Rows/VSync Check Row" unique_id=2084689112]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Toggle VSync Which Sync Your FPS To Your Monitors Refresh Rate To Prevent Screen Tearing"
+mouse_filter = 0
+text = "VSync:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="VSync Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/VSync Check Row" unique_id=1678633919]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+tooltip_text = "Toggle VSync Which Sync Your FPS To Your Monitors Refresh Rate To Prevent Screen Tearing"
+
+[node name="Frames Per Second Lock Number Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=823464770]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Frames Per Second Lock" type="Label" parent="Settings/Main/Scroll/Rows/Frames Per Second Lock Number Row" unique_id=476156198]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Limits Your FPS To  A Number (Note:Put FPS Lock To 0 To Have No Limit)"
+mouse_filter = 0
+text = "FPS Lock:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Frames Per Second Lock Number" type="SpinBox" parent="Settings/Main/Scroll/Rows/Frames Per Second Lock Number Row" unique_id=2048844869]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+tooltip_text = "Limits Your FPS To  A Number (Note:Put FPS Lock To 0 To Have No Limit)"
 max_value = 999.0
 rounded = true
 
-[node name="Toggle Sprint Check" type="CheckBox" parent="Settings/Main" unique_id=173316096]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 302.0
-offset_right = 224.0
-offset_bottom = 334.0
-tooltip_text = "Lets You Use Either Hold For Sprinting Or Toggling"
+[node name="Toggle Sprint Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=444927203]
+layout_mode = 2
+theme_override_constants/separation = 12
 
-[node name="Toggle Crouch Check" type="CheckBox" parent="Settings/Main" unique_id=471588935]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 358.0
-offset_right = 224.0
-offset_bottom = 390.0
-tooltip_text = "Lets You Use Either Hold For Crouch Or Toggling"
+[node name="Toggle Sprint" type="Label" parent="Settings/Main/Scroll/Rows/Toggle Sprint Check Row" unique_id=85573650]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Makes So You Can Use Either Hold For Sprinting Or Toggling"
+mouse_filter = 0
+text = "Toggle Sprint:"
+horizontal_alignment = 2
+vertical_alignment = 1
 
-[node name="No Shake Check" type="CheckBox" parent="Settings/Main" unique_id=1466509876]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 398.0
-offset_right = 224.0
-offset_bottom = 430.0
-tooltip_text = "Disables Any Kind Of Camera Movement, Such As Headbobbing"
+[node name="Toggle Sprint Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Toggle Sprint Check Row" unique_id=1001688516]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+tooltip_text = "Makes So You Can Use Either Hold For Sprinting Or Toggling"
 
-[node name="Speedometer Check" type="CheckBox" parent="Settings/Main" unique_id=182799088]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 446.0
-offset_right = 224.0
-offset_bottom = 478.0
+[node name="Toggle Crouch Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=1186600085]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Toggle Crouch" type="Label" parent="Settings/Main/Scroll/Rows/Toggle Crouch Check Row" unique_id=737629712]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Makes So You Can Use Either Hold For Crouch Or Toggling"
+mouse_filter = 0
+text = "Toggle Crouch:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Toggle Crouch Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Toggle Crouch Check Row" unique_id=1303978296]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+tooltip_text = "Makes So You Can Use Either Hold For Crouch Or Toggling"
+
+[node name="No Shake Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=41651626]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="No Shake" type="Label" parent="Settings/Main/Scroll/Rows/No Shake Check Row" unique_id=1632052942]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Disables Any Kind Of Camera Movement,Such As Headbobbing"
+mouse_filter = 0
+text = "No Shake:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="No Shake Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/No Shake Check Row" unique_id=1608381383]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+tooltip_text = "Disables Any Kind Of Camera Movement,Such As Headbobbing"
+
+[node name="Speedometer Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=490990756]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Speedometer" type="Label" parent="Settings/Main/Scroll/Rows/Speedometer Check Row" unique_id=2131639213]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Adds A Speedometer"
+mouse_filter = 0
+text = "Speedometer:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Speedometer Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Speedometer Check Row" unique_id=1727626454]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
 tooltip_text = "Adds A Speedometer"
 
-[node name="Anti-Aliasing Drop Down" type="OptionButton" parent="Settings/Main" unique_id=2053456024]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 494.0
-offset_right = 232.0
-offset_bottom = 514.0
-tooltip_text = "Use Anti-Aliasing For Better-Looking Worlds"
+[node name="Minimap Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=613405263]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Minimap" type="Label" parent="Settings/Main/Scroll/Rows/Minimap Check Row" unique_id=2058132123]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Shows A Minimap In The Corner"
+mouse_filter = 0
+text = "Minimap:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Minimap Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Minimap Check Row" unique_id=1772990080]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+tooltip_text = "Shows A Minimap In The Corner"
+
+[node name="Anti-Aliasing Drop Down Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=954389788]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Anti-Aliasing" type="Label" parent="Settings/Main/Scroll/Rows/Anti-Aliasing Drop Down Row" unique_id=1831895819]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Use Anti-Aliasing For Better Looking Worlds"
+mouse_filter = 0
+text = "Anti-Aliasing:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Anti-Aliasing Drop Down" type="OptionButton" parent="Settings/Main/Scroll/Rows/Anti-Aliasing Drop Down Row" unique_id=804982451]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+tooltip_text = "Use Anti-Aliasing For Better Looking Worlds"
 selected = 0
 item_count = 4
 popup/item_0/text = "Disabled"
@@ -533,13 +751,23 @@ popup/item_2/id = 2
 popup/item_3/text = "8x"
 popup/item_3/id = 3
 
-[node name="Renderer Drop Down" type="OptionButton" parent="Settings/Main" unique_id=1422301050]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 534.0
-offset_right = 280.0
-offset_bottom = 555.0
-tooltip_text = "The Renderer For The Game, Vulkan Is Better For Modern Machines, OpenGL Is Better For Older Machines (Will Restart The Game)"
+[node name="Renderer Drop Down Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=173425276]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Renderer" type="Label" parent="Settings/Main/Scroll/Rows/Renderer Drop Down Row" unique_id=1432218338]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "The Renderer For The Game,Vulkan Is The Best Default,DirectX 12 Only Appears On Windows And Metal Only On macOS,OpenGL Is Better For Older Machines (Will Restart The Game)"
+mouse_filter = 0
+text = "Renderer:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Renderer Drop Down" type="OptionButton" parent="Settings/Main/Scroll/Rows/Renderer Drop Down Row" unique_id=1158843475]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+tooltip_text = "The Renderer For The Game,Vulkan Is The Best Default,DirectX 12 Only Appears On Windows And Metal Only On macOS,OpenGL Is Better For Older Machines (Will Restart The Game)"
 selected = 0
 item_count = 2
 popup/item_0/text = "Vulkan"
@@ -547,24 +775,128 @@ popup/item_0/id = 0
 popup/item_1/text = "OpenGL"
 popup/item_1/id = 1
 
-[node name="Resolution Drop Down" type="OptionButton" parent="Settings/Main" unique_id=807676969]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 566.0
-offset_right = 280.0
-offset_bottom = 587.0
-tooltip_text = "Resolution To Render At
-"
+[node name="Resolution Drop Down Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=1350227215]
+layout_mode = 2
+theme_override_constants/separation = 12
 
-[node name="Reset" type="Button" parent="Settings/Main" unique_id=1400369090]
-layout_mode = 0
-offset_left = 985.0
-offset_top = 605.0
-offset_right = 1152.0
-offset_bottom = 648.0
-tooltip_text = "Resets Your Settings"
-focus_mode = 0
-text = "Reset"
+[node name="Resolution" type="Label" parent="Settings/Main/Scroll/Rows/Resolution Drop Down Row" unique_id=1104729857]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Resolution To Render At"
+mouse_filter = 0
+text = "Resolution:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Resolution Drop Down" type="OptionButton" parent="Settings/Main/Scroll/Rows/Resolution Drop Down Row" unique_id=388461876]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+tooltip_text = "Resolution To Render At"
+
+[node name="No Flash Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=768712312]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="No Flash" type="Label" parent="Settings/Main/Scroll/Rows/No Flash Check Row" unique_id=453742832]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Removes The Red Flashing When Getting Hurt"
+mouse_filter = 0
+text = "No Flash:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="No Flash Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/No Flash Check Row" unique_id=886864487]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+tooltip_text = "Disables Damage Flash On Screen"
+
+[node name="Discord Rich Presence Check Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=942795190]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Discord Rich Presence" type="Label" parent="Settings/Main/Scroll/Rows/Discord Rich Presence Check Row" unique_id=1173843868]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Shows What You Are Doing In Discord"
+mouse_filter = 0
+text = "Discord Presence:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Discord Rich Presence Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Discord Rich Presence Check Row" unique_id=513841069]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+tooltip_text = "Shows What You Are Doing In Discord"
+
+[node name="Language Drop Down Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=1877562948]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Language" type="Label" parent="Settings/Main/Scroll/Rows/Language Drop Down Row" unique_id=1611605201]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Choose The Language Of The Game"
+mouse_filter = 0
+text = "Language:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Language Drop Down" type="OptionButton" parent="Settings/Main/Scroll/Rows/Language Drop Down Row" unique_id=1469788995]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+tooltip_text = "Choose The Language Of The Game"
+
+[node name="Force Monogram Row" type="HBoxContainer" parent="Settings/Main/Scroll/Rows" unique_id=524957879]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Force Monogram" type="Label" parent="Settings/Main/Scroll/Rows/Force Monogram Row" unique_id=1290772168]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Keeps The Pixel Font For Every Language, Accented And Non Latin Characters Might Break The Translations"
+mouse_filter = 0
+text = "Force Monogram Font:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Force Monogram Check" type="CheckBox" parent="Settings/Main/Scroll/Rows/Force Monogram Row" unique_id=989339766]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+tooltip_text = "Keeps The Pixel Font For Every Language, Accented And Non Latin Characters Might Break The Translations"
+
+[node name="Bottom" type="HBoxContainer" parent="Settings/Main" unique_id=977005607]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 938.0
+offset_top = 552.0
+offset_right = 1110.0
+offset_bottom = 608.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Back" type="Button" parent="Settings/Main/Bottom" unique_id=670933121]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Takes You Back To The Main Menu"
+text = "Back"
+
+[node name="Bindings" type="Button" parent="Settings/Main/Bottom" unique_id=23274353]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Change Your Key Bindings"
+text = "Bindings"
+
+[node name="Reset" type="Button" parent="Settings/Main/Bottom" unique_id=627497828]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Reset All Settings To Default"
+text = "Reset Settings"
 
 [node name="Binds" type="Control" parent="Settings" unique_id=1344302065]
 visible = false
@@ -572,104 +904,20 @@ clip_contents = true
 anchors_preset = 0
 offset_right = 1384.0
 offset_bottom = 648.0
+script = ExtResource("17_binds")
 
-[node name="Forward" type="Button" parent="Settings/Binds" unique_id=190688487]
+[node name="Binds Scroll" type="ScrollContainer" parent="Settings/Binds" unique_id=644306272]
 layout_mode = 0
-offset_left = -1.0
-offset_top = 93.0
-offset_right = 149.0
-offset_bottom = 125.0
-tooltip_text = "Key To Go Forward"
-focus_mode = 0
-text = "Forward"
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 1137.0
+offset_bottom = 581.0
+horizontal_scroll_mode = 0
 
-[node name="Backward" type="Button" parent="Settings/Binds" unique_id=1145259071]
-layout_mode = 0
-offset_top = 136.0
-offset_right = 145.0
-offset_bottom = 167.0
-tooltip_text = "Key To Go Backward"
-focus_mode = 0
-text = "Backward"
-
-[node name="Left" type="Button" parent="Settings/Binds" unique_id=1607280638]
-layout_mode = 0
-offset_top = 176.0
-offset_right = 144.0
-offset_bottom = 207.0
-tooltip_text = "Key To Go Left"
-text = "Left"
-
-[node name="Right" type="Button" parent="Settings/Binds" unique_id=1515153924]
-layout_mode = 0
-offset_top = 216.0
-offset_right = 144.0
-offset_bottom = 247.0
-tooltip_text = "Key To Go Right"
-text = "Right"
-
-[node name="Sprint" type="Button" parent="Settings/Binds" unique_id=1395131579]
-layout_mode = 0
-offset_top = 263.0
-offset_right = 145.0
-offset_bottom = 294.0
-tooltip_text = "Key To Sprint"
-focus_mode = 0
-text = "Sprint"
-
-[node name="Crouch" type="Button" parent="Settings/Binds" unique_id=721196373]
-layout_mode = 0
-offset_top = 303.0
-offset_right = 144.0
-offset_bottom = 334.0
-tooltip_text = "Key To Crouch"
-text = "Crouch
-"
-
-[node name="Freelook" type="Button" parent="Settings/Binds" unique_id=698427877]
-layout_mode = 0
-offset_top = 343.0
-offset_right = 144.0
-offset_bottom = 374.0
-tooltip_text = "Key To Freelook"
-text = "Freelook
-"
-
-[node name="Jump" type="Button" parent="Settings/Binds" unique_id=644686874]
-layout_mode = 0
-offset_top = 391.0
-offset_right = 144.0
-offset_bottom = 422.0
-tooltip_text = "Key To Jump"
-text = "Jump
-"
-
-[node name="Change Gun" type="Button" parent="Settings/Binds" unique_id=496390064]
-layout_mode = 0
-offset_top = 447.0
-offset_right = 144.0
-offset_bottom = 478.0
-tooltip_text = "Key To Change The Gun"
-text = "Change Weapon
-"
-
-[node name="Shoot" type="Button" parent="Settings/Binds" unique_id=1449838251]
-layout_mode = 0
-offset_top = 503.0
-offset_right = 144.0
-offset_bottom = 534.0
-tooltip_text = "Button To Shoot"
-text = "Shoot
-"
-
-[node name="Exit" type="Button" parent="Settings/Binds" unique_id=1130508926]
-layout_mode = 0
-offset_top = 559.0
-offset_right = 144.0
-offset_bottom = 590.0
-tooltip_text = "Key To Bring Up The In-Game Menu"
-text = "Exit
-"
+[node name="Binds List" type="VBoxContainer" parent="Settings/Binds/Binds Scroll" unique_id=2049412301]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
 
 [node name="Reset" type="Button" parent="Settings/Binds" unique_id=236807662]
 layout_mode = 0
@@ -681,106 +929,7 @@ tooltip_text = "Reset Your Bindings"
 focus_mode = 0
 text = "Reset"
 
-[node name="Forward Label" type="Label" parent="Settings/Binds" unique_id=1732014698]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 96.0
-offset_right = 447.0
-offset_bottom = 128.0
-tooltip_text = "Binds Set To The Forward Key"
-mouse_filter = 0
-
-[node name="Backward Label" type="Label" parent="Settings/Binds" unique_id=34563308]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 136.0
-offset_right = 408.0
-offset_bottom = 168.0
-tooltip_text = "Binds Set To The Backward Key"
-mouse_filter = 0
-
-[node name="Left Label" type="Label" parent="Settings/Binds" unique_id=194630576]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 176.0
-offset_right = 408.0
-offset_bottom = 208.0
-tooltip_text = "Binds Set To The Left Key"
-mouse_filter = 0
-
-[node name="Right Label" type="Label" parent="Settings/Binds" unique_id=711294625]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 225.0
-offset_right = 408.0
-offset_bottom = 248.0
-tooltip_text = "Binds Set To The Right Key"
-mouse_filter = 0
-
-[node name="Sprint Label" type="Label" parent="Settings/Binds" unique_id=2105832663]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 268.0
-offset_right = 408.0
-offset_bottom = 300.0
-tooltip_text = "Binds Set To Sprint"
-mouse_filter = 0
-
-[node name="Crouch Label" type="Label" parent="Settings/Binds" unique_id=1742655661]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 313.0
-offset_right = 408.0
-offset_bottom = 345.0
-tooltip_text = "Binds Set To Crouch"
-mouse_filter = 0
-
-[node name="Freelook Label" type="Label" parent="Settings/Binds" unique_id=190211659]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 357.0
-offset_right = 408.0
-offset_bottom = 380.0
-tooltip_text = "Binds Set To Freelook"
-mouse_filter = 0
-
-[node name="Jump Label" type="Label" parent="Settings/Binds" unique_id=1369900227]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 400.0
-offset_right = 447.0
-offset_bottom = 432.0
-tooltip_text = "Binds Set To Jump"
-mouse_filter = 0
-
-[node name="Change Gun Label" type="Label" parent="Settings/Binds" unique_id=636419439]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 456.0
-offset_right = 447.0
-offset_bottom = 488.0
-tooltip_text = "Binds Set To Change The Gun"
-mouse_filter = 0
-
-[node name="Shoot Label" type="Label" parent="Settings/Binds" unique_id=703470066]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 512.0
-offset_right = 447.0
-offset_bottom = 544.0
-tooltip_text = "Binds Set To Shoot"
-mouse_filter = 0
-
-[node name="Exit Label" type="Label" parent="Settings/Binds" unique_id=577441956]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 560.0
-offset_right = 447.0
-offset_bottom = 592.0
-tooltip_text = "Binds Set To Toggle The In-Game Menu"
-mouse_filter = 0
-
-[node name="PanelContainer" type="PanelContainer" parent="Settings/Binds" unique_id=1341006646]
+[node name="Information Panel" type="PanelContainer" parent="Settings/Binds" unique_id=1341006646]
 visible = false
 layout_mode = 0
 offset_left = 390.0
@@ -788,19 +937,56 @@ offset_top = 612.0
 offset_right = 640.0
 offset_bottom = 636.0
 
-[node name="Label" type="Label" parent="Settings/Binds/PanelContainer" unique_id=507913711]
+[node name="Information Text" type="Label" parent="Settings/Binds/Information Panel" unique_id=507913711]
 layout_mode = 2
-tooltip_text = "Enter a key..."
+tooltip_text = "Enter a key......"
 mouse_filter = 0
-text = "Enter a key..."
+text = "Enter a key......"
 
-[node name="Quit" type="Button" parent="Settings/Binds" unique_id=66633419]
+[node name="Back" type="Button" parent="Settings/Binds" unique_id=66633419]
 layout_mode = 0
 offset_top = 596.0
 offset_right = 176.0
 offset_bottom = 644.0
-tooltip_text = "Quit The Bindings Menu"
-text = "Quit"
+tooltip_text = "Takes You Back To The Main Menu"
+text = "Back"
+
+[node name="Stage Select" parent="." unique_id=398286344 instance=ExtResource("3_a8aa6")]
+visible = false
+layout_mode = 1
+
+[node name="Mods" type="Control" parent="." unique_id=1108390899]
+visible = false
+anchors_preset = 0
+offset_right = 1154.0
+offset_bottom = 648.0
+script = ExtResource("15_x0ao6")
+
+[node name="Background" type="ColorRect" parent="Mods" unique_id=2114693843]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="Mod List" type="ScrollContainer" parent="Mods" unique_id=413817141]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 72.0
+offset_right = 1138.0
+offset_bottom = 556.0
+
+[node name="Mods" type="VBoxContainer" parent="Mods/Mod List" unique_id=1106624514]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Back" type="Button" parent="Mods" unique_id=647182703]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 600.0
+offset_right = 1152.0
+offset_bottom = 648.0
+tooltip_text = "Takes You Back To The Main Menu"
+text = "Back"
 
 [node name="Music" type="Node" parent="." unique_id=829994336]
 

@@ -11,15 +11,21 @@ config_version=5
 [application]
 
 config/name="Cool Movement Game"
-config/version="0.8.9"
+config/version="0.9-dev"
 run/main_scene="res://Scenes/Menu.tscn"
-config/icon="res://Icon.png"
 config/features=PackedStringArray("4.8", "Forward Plus")
+config/icon="uid://hfgsgnyrr2af"
 
 [autoload]
 
-GameManager="*res://Scripts/Game Manager.gd"
-ButtonClick="*res://Scripts/Button Click.gd"
+Localization="*res://Scripts/Core/Localization.gd"
+GameManager="*res://Scripts/Core/Game Manager.gd"
+ButtonClick="*uid://clnuj08yrwek0"
+Lobby="*res://Scripts/Multiplayer/Lobby.gd"
+MovementAPI="*res://Scripts/Mod API/Movement API.gd"
+CrabbyConsole="*res://addons/crabbyconsole/scenes/autoload/console.tscn"
+DiscordRPC="*res://Scripts/Core/Discord RPC.gd"
+LoadingScreen="*res://Scripts/Core/Loading Screen.gd"
 
 [display]
 
@@ -27,7 +33,12 @@ window/hdr/request_hdr_output=true
 window/subwindows/embed_subwindows=false
 window/stretch/mode="viewport"
 window/per_pixel_transparency/allowed=true
-mouse_cursor/custom_image="res://Assets/Textures/Cursor.svg"
+mouse_cursor/custom_image="uid://dqvkgx7pnx4sb"
+window/stretch/size=Vector2i(1920, 1080)
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/crabbyconsole/plugin.cfg", "res://addons/gitot/plugin.cfg", "res://addons/terminal/plugin.cfg")
 
 [file_customization]
 
@@ -45,7 +56,7 @@ Player=""
 
 [gui]
 
-theme/custom_font="res://Assets/Font/monogram.ttf"
+theme/custom_font="uid://dcwtqabqo6fji"
 
 [input]
 
@@ -349,7 +360,7 @@ Shoot={
 "script": null
 )]
 }
-"Aim Down Sight"={
+"Aim Down Sights"={
 "deadzone": 0.2,
 "events": [Object(InputEventMouseButton,
 "resource_local_to_scene": false,
@@ -555,6 +566,132 @@ Interact={
 "physical_keycode": 82,
 "key_label": 0,
 "unicode": 114,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+Chat={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 84,
+"key_label": 0,
+"unicode": 116,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+"Show Player List"={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194306,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+Retry={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 89,
+"key_label": 0,
+"unicode": 121,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+Spectate={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194332,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+"Third Person"={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194336,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+Fullscreen={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194342,
+"key_label": 0,
+"unicode": 0,
 "location": 0,
 "echo": false,
 "script": null

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ccge88tsujlw8"]
+
+[ext_resource type="Texture2D" uid="uid://u0rtaw1n3mvd" path="res://Assets/Textures/Grid.png" id="1_ntqpc"]
+
+[sub_resource type="BoxShape3D" id="box_win"]
+size = Vector3(4, 5, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lndqn"]
+albedo_texture = ExtResource("1_ntqpc")
+uv1_triplanar = true
+uv2_triplanar = true
+
+[node name="Win Area" type="Node3D" unique_id=887996244]
+
+[node name="Win Trigger" type="Area3D" parent="." unique_id=1565782229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.2242677, -44.816788)
+
+[node name="Collision Shape" type="CollisionShape3D" parent="Win Trigger" unique_id=213661492]
+shape = SubResource("box_win")
+
+[node name="Tunnel" type="CSGBox3D" parent="." unique_id=1938913511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, -48)
+size = Vector3(12, 71, 12)
+material = SubResource("StandardMaterial3D_lndqn")

@@ -10,12 +10,16 @@
 
 A work-in-progress FPS movement game inspired by [ULTRAKILL](https://store.steampowered.com/app/1229490/ULTRAKILL) and [Half-Life](https://store.steampowered.com/app/70/Half-Life/), made with [Godot](https://godotengine.org/)!
 
+> [!TIP]
+> A browser build is on [Itch.io](https://enkrypt225.itch.io/cool-movement-game), so you can try the game without installing Godot or building it yourself.
+
 ## Table of contents
 
 - [Features](#features)
 - [Keys](#keys)
 - [Quick start](#quick-start)
 - [Contributing and bug reports](#contributing-and-bug-reports)
+- [No AI agent interaction](#no-ai-agent-interaction)
 - [License](#license)
 - [Credits](#credits)
 
@@ -82,7 +86,10 @@ A work-in-progress FPS movement game inspired by [ULTRAKILL](https://store.steam
 
 ### Prerequisites
 
-- [Godot 4.8-dev6](https://godotengine.org/download/archive/4.8-dev6)
+- [Godot 4.8-rc2](https://godotengine.org/download/archive/4.8-rc2/)
+
+> [!NOTE]
+> Godot 4.8-rc2 is a release candidate build. Use the archive linked above, because a stable 4.x release cannot open a project saved with a newer pre-release build.
 
 ### Building / Running from source
 
@@ -106,6 +113,11 @@ Contributions, bug reports, and suggestions are welcome!
 2. **Pull Requests:** Feel free to fork the repository, make changes, and submit a PR.
 
 Check the [Contributing file](CONTRIBUTING.md) for more info.
+
+## No AI agent interaction
+
+> [!WARNING]
+> AI agents are not allowed to interact with this repository. Do not use an AI agent to open issues, comment, submit pull requests, generate commits or modify the code. Contributions and reports must be written and submitted by a person. Any interaction that comes from an AI agent will be closed without review. See [AGENT.md](AGENT.md) for the full policy.
 
 ## License
 
@@ -131,3 +143,4 @@ This project is released under the **GNU General Public License v3.0 (GPLv3)**. 
 - [SeKa](https://opengameart.org/users/seka): For the [dying music](https://opengameart.org/content/sad-scene-music-what-is-left)
 - [teeeece](https://opengameart.org/users/teeeece): For the [flashbang SFX](https://opengameart.org/content/flash-bang-sound)
 - [ambientCG](https://ambientcg.com): For the [rope texture](https://ambientcg.com/a/Rope001)
+- [Lilly Kyu](https://steamcommunity.com/id/lilly-kyu): For the [Space Challenge](https://steamcommunity.com/sharedfiles/filedetails/?id=3387675744) triangle texture
