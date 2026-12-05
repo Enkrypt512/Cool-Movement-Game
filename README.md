@@ -10,6 +10,9 @@
 
 A work-in-progress FPS movement game inspired by [ULTRAKILL](https://store.steampowered.com/app/1229490/ULTRAKILL) and [Half-Life](https://store.steampowered.com/app/70/Half-Life/), made with [Godot](https://godotengine.org/)!
 
+> [!WARNING]
+> This is the `dev` branch and a lot of stuff is broken. For a playable build, use the `main` branch or the [latest release](https://github.com/Enkrypt512/Cool-Movement-Game/releases).
+
 > [!TIP]
 > A browser build is on [Itch.io](https://enkrypt225.itch.io/cool-movement-game), so you can try the game without installing Godot or building it yourself.
 
