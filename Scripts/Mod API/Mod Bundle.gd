@@ -25,7 +25,7 @@ static func Install_Default_Mods() -> bool:
 	if !Tweaker_Installed():
 		Installed = Install_Tweaker() && Installed
 	if !Tas_Loader_Installed():
-		Installed = Install_Tas_Loader() && Installed
+		Installed = Install_TAS_Loader() && Installed
 	return Installed
 
 
@@ -40,7 +40,7 @@ static func Install_Tweaker() -> bool:
 
 
 # Writes just the TAS loader back,which is the same restore for the second tool.
-static func Install_Tas_Loader() -> bool:
+static func Install_TAS_Loader() -> bool:
 	return Unpack(["Cool Movement TAS Loader","READ ME FIRST.txt"])
 
 
