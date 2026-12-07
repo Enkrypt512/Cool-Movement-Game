@@ -56,12 +56,10 @@ A work-in-progress FPS movement game inspired by [ULTRAKILL](https://store.steam
 - Explosion effects
 - Ledge grabbing
 - Peeking
-
-### Coming Soon
-
 - Multiplayer
 - Reloading animations
 - Stages
+- Mods
 
 ## Keys
 
