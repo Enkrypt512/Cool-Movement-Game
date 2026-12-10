@@ -80,12 +80,12 @@ Feature requests and ideas for new mechanics or improvements are appreciated!
 
 ## Project Prerequisites & Setup
 
-- **Engine Version:** [Godot Engine 4.8-rc2](https://godotengine.org/download/archive/4.8-rc2/)
+- **Engine Version:** [Godot Engine 4.8-rc3](https://godotengine.org/download/archive/4.8-rc2/)
 - **Importing:** Open Godot 4, click **Import**, select `project.godot`, and launch the project.
 - **Testing:** Press `F5` inside Godot to run and test the game directly.
 
 > [!NOTE]
-> The project targets Godot 4.8-rc2, a release candidate build. A stable 4.x release cannot open it, so install the exact archive linked above.
+> The project targets Godot 4.8-rc3, a release candidate build. A stable 4.x release cannot open it, so install the exact archive linked above.
 
 ## Editing the Map
 
