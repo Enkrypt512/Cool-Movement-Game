@@ -89,10 +89,10 @@ A work-in-progress FPS movement game inspired by [ULTRAKILL](https://store.steam
 
 ### Prerequisites
 
-- [Godot 4.8-rc2](https://godotengine.org/download/archive/4.8-rc2/)
+- [Godot 4.8-rc3](https://godotengine.org/download/archive/4.8-rc3/)
 
 > [!NOTE]
-> Godot 4.8-rc2 is a release candidate build. Use the archive linked above, because a stable 4.x release cannot open a project saved with a newer pre-release build.
+> Godot 4.8-rc3 is a release candidate build. Use the archive linked above, because a stable 4.x release cannot open a project saved with a newer pre-release build.
 
 ### Building / Running from source
 
