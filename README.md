@@ -32,7 +32,10 @@ A work-in-progress FPS movement game inspired by [ULTRAKILL](https://store.steam
 - Crouching
 - Sliding
 - Freelooking
-- Four guns
+- Five guns
+- Bow
+- Knife
+- Portal gun and portals
 - CS:GO-like recoil
 - Three enemy types
 - Aim down sights
@@ -45,7 +48,6 @@ A work-in-progress FPS movement game inspired by [ULTRAKILL](https://store.steam
 - Fall damage
 - Ground slamming
 - Super jumping
-- Knife
 - Bullet decals
 - Speedometer
 - Sound effects
@@ -56,9 +58,19 @@ A work-in-progress FPS movement game inspired by [ULTRAKILL](https://store.steam
 - Explosion effects
 - Ledge grabbing
 - Peeking
-- LAN Multiplayer
-- Stages
-- Mods
+- Swap blocks
+- Health boxes
+- Third-person camera
+- Touch controls
+- Damage numbers
+- Combo scoring and ranks
+- Minimap
+- LAN multiplayer with flags, chat, spectating and a scoreboard
+- Stages and custom stages
+- Mods, with the Tweaker and TAS Loader included
+- Localization into 31 languages
+- Discord Rich Presence
+- Dedicated server support
 
 ## Coming Soon
 - Reloading animations
@@ -77,13 +89,22 @@ A work-in-progress FPS movement game inspired by [ULTRAKILL](https://store.steam
 - **X**: Dash
 - **N**: Grapple hook
 - **G**: Throw grenade
-- **Escape**: Open in-game menu
-- **F11**: Toggle fullscreen
 - **B**: Throw smoke grenade
 - **C**: Throw flashbang
-- **F**: Enter car
+- **F**: Enter car / interact
 - **Z**: Brake
 - **Q / R**: Peek right / left
+- **T**: Chat
+- **Tab**: Show player list
+- **F1**: Spectate
+- **Y**: Retry
+- **F5**: Toggle third person
+- **F6**: Open the TAS Loader panel
+- **F7**: Open the Tweaker panel
+- **Escape**: Open the in-game menu
+- **F11**: Toggle fullscreen
+
+Every key above is a default: the **Binds** screen in the main menu or the in-game menu can remap all of them, and the TAS Loader and Tweaker keys work while their bundled mods are enabled.
 
 ## Quick start
 
