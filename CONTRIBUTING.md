@@ -220,6 +220,54 @@ Other notes:
 - (preferably) no warnings in scripts
 - When accessing a node whose path you know, prefer using the variable directly (e.g. `$Name` or the `@onready` variable set in the inspector). If the path might not exist at runtime, use `get_node_or_null()` rather than `get_node()` to avoid errors if the node is missing.
 
+In a whole script, it would look something like this:
+
+```gdscript
+# ============================================================================
+#  Speed Pickup
+# ----------------------------------------------------------------------------
+# A pickup that gives the player a temporary speed boost and then refreshes.
+#
+# The boost replaces the old timer instead of adding to it,so a second pickup does not make the effect last twice as long.
+# ============================================================================
+
+extends Area3D
+class_name SpeedPickup
+
+@onready var Glow: MeshInstance3D = $Glow
+@onready var Refresh_Timer: Timer = $Refresh_Timer
+
+@export var Boost_Amount: float = 5.0
+@export var Boost_Duration: float = 4.0
+
+var Current_State: State = State.Available
+
+signal Collected(Boost: float)
+
+enum State {
+	Available,
+	Waiting,
+}
+
+func _ready() -> void:
+	body_entered.connect(Body_Entered)
+	Refresh_Timer.timeout.connect(On_Refresh_Timer_Timeout)
+	Refresh_Timer.wait_time = Boost_Duration
+
+func Body_Entered(Body: Node3D) -> void:
+	if Current_State != State.Available || !Body.is_in_group("Player"):
+		return
+	Current_State = State.Waiting
+	Glow.hide()
+	Body.Apply_Speed_Boost(Boost_Amount,Boost_Duration)
+	Collected.emit(Boost_Amount)
+	Refresh_Timer.start()
+
+func On_Refresh_Timer_Timeout() -> void:
+	Current_State = State.Available
+	Glow.show()
+```
+
 ### Linting and formatting
 
 Pull requests are checked by the **Godot Check Bot** workflow, which runs [gdtoolkit](https://github.com/gdtoolkit/gdtoolkit) on every PR. Run the same checks locally before pushing:
